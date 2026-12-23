@@ -12,7 +12,7 @@ class MoovaSettings
 {
     const PROD = 'prod';
     const TEST = 'test';
-    const DOCS_URL = 'https://moova1.atlassian.net/servicedesk/customer/portal/3/topic/5c404312-979b-47ce-8152-5978b023f4aa/article/525402113';
+    const DOCS_URL = 'https://docs.moova.io/flow/integraciones/integracion-con-prestashop';
     const DASHBOARD_URL = 'https://dashboard.moova.io/';
     const SUPPORT_URL = 'mailto:integrations@moova.io';
 
