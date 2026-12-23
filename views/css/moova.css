@@ -28,9 +28,10 @@
 .moova input[type=text], .moova input[type=password], .moova input[type=email], .moova input[type=tel], .moova input[type=date], .moova select { display: block; width: 100%; height: 38px; margin: 0; padding: 0 12px; border: 1px solid #7f8b97; border-radius: 4px; background-color: #fff; color: #212529; font-family: inherit; font-size: 14px; box-shadow: none; }
 .moova input.has-error, .moova select.has-error { border-color: #b3261e !important; }
 
-.moova-logo { flex: none; display: inline-flex; align-items: center; height: 38px; padding: 0 14px; border-radius: 6px; background: #2f7fe0; color: #fff; font-size: 19px; font-weight: 700; letter-spacing: .06em; line-height: 1; }
-.moova-logo--small { height: 25px; padding: 0 9px; border-radius: 4px; font-size: 13px; }
-.moova-logo--tiny { height: 16px; padding: 0 6px; border-radius: 3px; font-size: 9px; }
+.moova-logo { flex: none; display: inline-flex; align-items: center; height: 38px; padding: 0 14px; border-radius: 6px; background: #2f7fe0; }
+.moova-logo img { display: block; width: auto; height: 42%; }
+.moova-logo--small { height: 25px; padding: 0 9px; border-radius: 4px; }
+.moova-logo--tiny { height: 16px; padding: 0 6px; border-radius: 3px; }
 
 .moova-head { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; }
 .moova-head__text { flex: 1 1 280px; display: flex; flex-direction: column; gap: 2px; color: #4a5560; }
