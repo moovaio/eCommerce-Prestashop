@@ -19,7 +19,7 @@
     </div>
     <div class="moova-mode">
       <label><input type="radio" name="mode" value="manual"{if $values.mode == 'manual'} checked{/if}>{l s='A mano, pedido por pedido' mod='moova'}</label>
-      <span class="moova-note">{l s='Lo avisás vos con el botón "Listo para retirar" dentro de cada pedido, o de a varios desde la lista de pedidos.' mod='moova'}</span>
+      <span class="moova-note">{l s='Lo avisás vos con el botón "Avisar que está listo para retirar" dentro de cada pedido, o de a varios desde la lista de pedidos.' mod='moova'}</span>
     </div>
   </div>
   <ul class="moova-facts">

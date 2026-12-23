@@ -3,7 +3,7 @@
  * @copyright 2021-2026 Moova
  * @license   http://opensource.org/licenses/afl-3.0.php  Academic Free License (AFL 3.0)
  *}
-<div class="moova-box__head"><span class="moova-logo moova-logo--small">MOOVA</span><span class="moova-pill moova-pill--{$moova.pill[0]|escape:'html':'UTF-8'}">{$moova.pill[1]|escape:'html':'UTF-8'}</span></div>
+<div class="moova-box__head">{include file="`$smarty.const._PS_MODULE_DIR_`moova/views/templates/admin/logo.tpl" size='small'}<span class="moova-pill moova-pill--{$moova.pill[0]|escape:'html':'UTF-8'}">{$moova.pill[1]|escape:'html':'UTF-8'}</span></div>
 <div class="moova-box__body">
   <div class="moova-notice moova-notice--error" role="alert" data-box-error hidden><div><span></span></div></div>
   {if $moova.view == 'error'}
