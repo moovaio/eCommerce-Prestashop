@@ -5,7 +5,7 @@ Cotiza los envíos de Moova en el checkout, crea el envío con cada pedido y man
 ## Requisitos
 
 - PrestaShop 8.0 a 9.2.
-- Las tiendas con PrestaShop 1.7 siguen en la versión 1.2.3 del módulo.
+- Las tiendas con PrestaShop 1.7 siguen en la versión 1.2.6 del módulo.
 - PHP con la extensión `curl`.
 
 ## Instalación
@@ -19,7 +19,9 @@ Cotiza los envíos de Moova en el checkout, crea el envío con cada pedido y man
 2. Subilo en Módulos › Gestor de módulos › Subir un módulo.
 3. Abrí Moova › Configuración y completá los cinco pasos.
 
-Para actualizar desde 1.2.3 se sube el mismo zip: conserva credenciales, origen, precios, zonas y estados.
+Para actualizar desde 1.2.x se sube el mismo zip: conserva credenciales, origen, precios, zonas y estados.
+
+El precio «Multiply» de la 1.2.5 ya no existe: esas tiendas pasan a cobrar la tarifa de Moova y tienen que revisar el paso Checkout.
 
 ## Instancia local
 

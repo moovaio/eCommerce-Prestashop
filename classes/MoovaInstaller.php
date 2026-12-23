@@ -240,7 +240,7 @@ class MoovaInstaller
             $ok = $ok && $this->importShipments((int) $old->id_reference);
         }
         if ($ok) {
-            foreach (['MOOVA_CARRIER_ID_REFERENCE', 'SPECIAL_PRICING_OPTIONS', 'MOOVA_FIXED_PRICE', 'MOOVA_MIN_PRICE', 'MOOVA_MAX_PRICE', 'MOOVA_FREE_SHIPPING', 'MOOVA_MIN_FREE_SHIPPING_PRICE'] as $key) {
+            foreach (['MOOVA_CARRIER_ID_REFERENCE', 'SPECIAL_PRICING_OPTIONS', 'MOOVA_FIXED_PRICE', 'MOOVA_MIN_PRICE', 'MOOVA_MAX_PRICE', 'MOOVA_MULTIPLY_PRICE', 'MOOVA_FREE_SHIPPING', 'MOOVA_MIN_FREE_SHIPPING_PRICE'] as $key) {
                 Configuration::deleteByName($key);
             }
         }
