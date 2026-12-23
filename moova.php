@@ -1,259 +1,84 @@
 <?php
-
 /**
- * 2007-2021·PrestaShop Moova
- *
- * NOTICE OF LICENSE
- *
- * This source file is subject to the Academic Free License (AFL 3.0)
- * that is bundled with this package in the file LICENSE.txt.
- * It is also available through the world-wide-web at this URL:
- * http://opensource.org/licenses/afl-3.0.php
- * If you did not receive a copy of the license and are unable to
- * obtain it through the world-wide-web, please send an email
- * to license@prestashop.com so we can send you a copy immediately.
- *
- * DISCLAIMER
- *
- * Do not edit or add to this file if you wish to upgrade PrestaShop to newer
- * versions in the future. If you wish to customize PrestaShop for your
- * needs please refer to http://www.prestashop.com for more information.
- *
- *  @author    Moova SA <help@moova.io>
- *  @copyright 2007-2021 PrestaShop SA
- *  @license   http://opensource.org/licenses/afl-3.0.php  Academic Free License (AFL 3.0)
- *  International Registered Trademark & Property of PrestaShop SA
+ * @author    Moova.io <help@moova.io>
+ * @copyright 2021-2026 Moova
+ * @license   http://opensource.org/licenses/afl-3.0.php  Academic Free License (AFL 3.0)
  */
-
 if (!defined('_PS_VERSION_')) {
     exit;
 }
 
-include_once(_PS_MODULE_DIR_ . '/moova/sdk/MoovaSdk.php');
-include_once(_PS_MODULE_DIR_ . '/moova/Helper/Log.php');
-include_once(_PS_MODULE_DIR_ . 'moova/classes/WebserviceSpecificManagementWebhookMoova.php');
+require_once __DIR__ . '/autoload.php';
+require_once __DIR__ . '/classes/WebserviceSpecificManagementWebhookMoova.php';
+
 class Moova extends CarrierModule
 {
-    protected $config_form = false;
-    protected $MOOVA_WEBHOOK = 'moovaApi';
     public $id_carrier;
 
     public function __construct()
     {
         $this->name = 'moova';
         $this->tab = 'shipping_logistics';
-        $this->author = 'Moova.io';
-        $this->version = '1.2.3';
-        $this->ps_versions_compliancy = array('min' => '1.6', 'max' => _PS_VERSION_);
+        $this->version = '2.0.0';
         $this->author = 'Moova.io';
         $this->need_instance = 0;
-        $this->moova = new MoovaSdk();
-        $this->controllers = array('dpage');
-        /**
-         * Set $this->bootstrap to true if your module is compliant with bootstrap (PrestaShop 1.6)
-         */
         $this->bootstrap = true;
         $this->module_key = '8d7853cc1d2a2821ca4e4e41dc2db3e6';
+        $this->ps_versions_compliancy = ['min' => '8.0.0', 'max' => '9.2.99'];
 
         parent::__construct();
-        $this->displayName = $this->l('Moova');
-        $this->description = $this->l('This extension allows you to create shippings with Moova');
 
-        $this->confirmUninstall = $this->l('Are you sure you want to uninstall  Moova?');
+        $this->displayName = $this->l('Moova');
+        $this->description = $this->l('Cotizá, creá y seguí tus envíos con Moova.');
+        $this->confirmUninstall = $this->l('¿Querés desinstalar Moova?');
     }
 
-    /**
-     * Don't forget to create update methods if needed:
-     * http://doc.prestashop.com/display/PS16/Enabling+the+Auto-Update
-     */
+    /** @return Moova */
+    public static function i()
+    {
+        return Module::getInstanceByName('moova');
+    }
+
     public function install()
     {
-        if (extension_loaded('curl') == false) {
-            $this->_errors[] = $this->l('You have to enable the cURL extension on your server to install this module');
+        if (!extension_loaded('curl')) {
+            $this->_errors[] = $this->l('Para instalar este módulo, activá la extensión cURL en tu servidor.');
+
             return false;
         }
 
-        $carrier = Carrier::getCarrierByReference(Configuration::get('MOOVA_CARRIER_ID_REFERENCE'));
-        Log::info('install - current carrier' . json_encode($carrier));
-        $hasCarrier = isset($carrier->name) && $carrier->deleted == 0;
-        if (!$hasCarrier) {
-            $carrier = $this->addCarrier();
-            $this->addZones($carrier);
-            $this->addGroups($carrier);
-            $this->addRanges($carrier);
-        }
-        require_once(dirname(__FILE__) . '/sql/install.php');
-        Configuration::updateValue('PS_WEBSERVICE', 1);
-        Configuration::updateValue('MOOVA_LIVE_MODE', false);
-        return parent::install() &&
-            $this->installAdminControllers() &&
-            $this->registerHook('addWebserviceResources') &&
-            $this->registerHook('displayHeader') &&
-            $this->registerHook('actionOrderStatusUpdate') &&
-            $this->registerHook('moduleRoutes')  &&
-            $this->registerHook('header') &&
-            $this->registerHook('backOfficeHeader') &&
-            $this->registerHook('displayAdminOrderContentShip') &&
-            $this->registerHook('displayAdminOrderRight');
-    }
-
-    public function getAdminControllers()
-    {
-        return [
-            [
-                'class_name' => 'AdminMoovaSetupController',
-                'active' => true,
-                'name' => array(
-                    'en' => 'Setup',
-                ),
-            ], [
-                'class_name' => 'AdminMoovaOrderController',
-                'active' => true,
-                'name' => array(
-                    'en' => 'Order',
-                ),
-            ],
-        ];
-    }
-    /**
-     * Add Tabs for our ModuleAdminController
-     *
-     * @return bool
-     * @throws \PrestaShopDatabaseException
-     * @throws \PrestaShopException
-     */
-    public function installAdminControllers()
-    {
-        foreach ($this->getAdminControllers() as $tabData) {
-            if (Tab::getIdFromClassName($tabData['class_name'])) {
-                continue;
-            }
-            $tab = new Tab();
-            $tab->class_name = $tabData['class_name'];
-            $tab->module = $this->name;
-
-            foreach (Language::getLanguages(false) as $language) {
-                $tab->name[$language['id_lang']] = $tabData['name']['en'];
-            }
-
-            $tab->active = $tabData['active'];
-        }
-
-        return true;
+        return parent::install() && (new MoovaInstaller($this))->install();
     }
 
     public function uninstall()
     {
-        Configuration::deleteByName('MOOVA_LIVE_MODE');
-        return parent::uninstall() && $this->uninstallTab();
+        return (new MoovaInstaller($this))->uninstall() && parent::uninstall();
     }
 
-    private function uninstallTab()
-    {
-        foreach ($this->getAdminControllers() as $tabData) {
-            $tabId = Tab::getIdFromClassName($tabData['class_name']);
-            if (!$tabId) {
-                continue;
-            }
-            $tab = new Tab($tabId);
-            $tab->delete();
-        }
-        return true;
-    }
-
-    public function addOrderState($name)
-    {
-        $state_exist = false;
-        $states = OrderState::getOrderStates((int) $this->context->language->id);
-
-        // check if order state exist
-        foreach ($states as $state) {
-            if (in_array($name, $state)) {
-                $state_exist = true;
-                break;
-            }
-        }
-
-        // If the state does not exist, we create it.
-        if (!$state_exist) {
-            // create new order state
-            $order_state = new OrderState();
-            $order_state->color = '#00ffff';
-            $order_state->send_email = true;
-            $order_state->module_name = 'name if your module';
-            $order_state->template = 'name of your email template';
-            $order_state->name = array();
-            $languages = Language::getLanguages(false);
-            foreach ($languages as $language) {
-                $order_state->name[$language['id_lang']] = $name;
-            }
-
-            // Update object
-            $order_state->add();
-        }
-
-        return true;
-    }
-
-    public function hookDisplayAdminOrderRight($param)
-    {
-        $this->context->controller->addJquery();
-
-        $orderId = Order::getOrderByCartId(Context::getContext()->cart->id);
-        if (!$this->moova->isCarrierMoova($orderId)) {
-            Log::info('Is not a moova shipping');
-            return '';
-        }
-        $order = new Order($orderId);
-        $orderCarrier = new OrderCarrier($order->getIdOrderCarrier());
-        $trackingNumber = $orderCarrier->tracking_number;
-        $status = empty($trackingNumber) ? [] : $this->moova->getStatus($trackingNumber);
-
-        Media::addJsDef(["Moova" => [
-            "trackingNumber" => $trackingNumber
-        ]]);
-
-        $this->context->smarty->assign(array(
-            'token' => Tools::getAdminTokenLite('AdminMoovaOrder'),
-            'trackingNumber' => $trackingNumber,
-            'status' => $status
-        ));
-
-        $output = $this->context->smarty->fetch($this->local_path . 'views/templates/admin/order.tpl');
-        return $output;
-    }
-
-    /**
-     * Add the CSS & JavaScript files you want to be loaded in the BO.
-     */
-    public function hookBackOfficeHeader()
-    {
-        if (Tools::getValue('controller') == 'AdminOrders') {
-            $this->context->controller->addJquery();
-            $this->context->controller->addJS($this->_path . 'views/js/back.js');
-        }
-    }
-
-    /**
-     * Load the configuration form
-     */
     public function getContent()
     {
-        return Tools::redirectAdmin($this->context->link->getAdminLink('AdminMoovaSetup'));
+        Tools::redirectAdmin($this->context->link->getAdminLink('AdminMoovaHome'));
     }
 
+    /**
+     * PrestaShop sets id_carrier to the carrier it is pricing.
+     *
+     * @return float|false false hides the carrier
+     */
     public function getOrderShippingCost($cart, $shipping_cost)
     {
-        $controller = $this->getHookController('getOrderShippingCost');
-        return $controller->run($cart, $shipping_cost);
-    }
+        $type = MoovaShippingTypes::fromCarrier($this->id_carrier);
+        $to = $type ? MoovaAddress::destination($cart->id_address_delivery) : null;
+        $products = $to ? $cart->getProducts() : [];
+        if (!$products) {
+            return false;
+        }
+        $quote = MoovaQuoter::quote($type, $to, $products);
+        if ($quote['price'] === null) {
+            return false;
+        }
 
-    public function getHookController($hook_name)
-    {
-        require_once(dirname(__FILE__) . '/controllers/hook/' . $hook_name . '.php');
-        $controller_name = $this->name . $hook_name . 'Controller';
-        $controller = new $controller_name($this, __FILE__, $this->_path);
-        return $controller;
+        return MoovaShippingTypes::price($type, $quote['price'], $cart->getOrderTotal(false, Cart::ONLY_PRODUCTS)) + $shipping_cost;
     }
 
     public function getOrderShippingCostExternal($params)
@@ -261,113 +86,78 @@ class Moova extends CarrierModule
         return $this->getOrderShippingCost($params, 0);
     }
 
-    protected function addCarrier()
-    {
-        $carrier = new Carrier();
-
-        $carrier->name = $this->l('Moova');
-        $carrier->is_module = true;
-        $carrier->url = 'https://dashboard.moova.io/external?id=@';
-        $carrier->active = 1;
-        $carrier->range_behavior = 0;
-        $carrier->shipping_handling = false;
-        $carrier->need_range = true;
-        $carrier->shipping_external = true;
-        $carrier->external_module_name = $this->name;
-        $carrier->shipping_method = 2;
-
-        foreach (Language::getLanguages() as $lang) {
-            $carrier->delay[$lang['id_lang']] = $this->l('24 hours delivery');
-        }
-
-        if ($carrier->add() == true) {
-            @copy(dirname(__FILE__) .
-                '/views/img/carrier_image.jpg', _PS_SHIP_IMG_DIR_ . '/'
-                . (int) $carrier->id . '.jpg');
-            Log::info('addCarrier - carrier: ' . json_encode($carrier));
-            Configuration::updateValue('MOOVA_CARRIER_ID_REFERENCE', (int) $carrier->id);
-            return $carrier;
-        }
-
-        return false;
-    }
-
-    protected function addGroups($carrier)
-    {
-        $groups_ids = array();
-        $groups = Group::getGroups(Context::getContext()->language->id);
-        foreach ($groups as $group) {
-            $groups_ids[] = $group['id_group'];
-        }
-
-        $carrier->setGroups($groups_ids);
-    }
-
-    protected function addRanges($carrier)
-    {
-        $range_weight = new RangeWeight();
-        $range_weight->id_carrier = $carrier->id;
-        $range_weight->delimiter1 = '0';
-        $range_weight->delimiter2 = '10000';
-        $range_weight->add();
-    }
-
-    protected function addZones($carrier)
-    {
-        $SOUTH_AMERICA = 6;
-        $carrier->addZone($SOUTH_AMERICA);
-    }
-
     public function hookActionOrderStatusUpdate($params)
     {
-        Log::info("hookActionOrderStatusUpdate:" . json_encode($params));
-        $statusId = $params['newOrderStatus']->id;
-        $order = new Order($params['id_order']);
-        if (!$this->moova->isCarrierMoova($params['id_order'])) {
-            return;
-        }
-        $orderCarrier = new OrderCarrier($order->getIdOrderCarrier());
-        $this->moova->processOrder($order);
-
-        if ($statusId == Configuration::get('MOOVA_STATUS_START_SHIPPING', 'disabled')) {
-            Log::info('hookActionOrderStatusUpdate - Starting the order');
-            $this->moova->updateOrderStatus($orderCarrier->tracking_number, 'READY', null);
-        } elseif ($statusId == 6) {
-            Log::info('hookActionOrderStatusUpdate - Cancelling the order');
-            $this->moova->updateOrderStatus(
-                $orderCarrier->tracking_number,
-                "CANCEL",
-                "Order canceled in prestashop"
-            );
+        // A Moova failure must never stop the merchant from changing the order.
+        try {
+            $order = new Order((int) $params['id_order']);
+            if (Validate::isLoadedObject($order)) {
+                MoovaShipmentService::onOrderStatus($order, $params['newOrderStatus']->id);
+            }
+        } catch (Exception $e) {
+            MoovaLog::error('actionOrderStatusUpdate - ' . $e->getMessage());
         }
     }
 
-    /**
-     * Add an entity in the Webservice
-     *
-     * @param array $params All existing resources from the core
-     * @return array New resources
-     */
-    public function hookAddWebserviceResources($params)
+    public function hookAddWebserviceResources()
     {
-        return array(
-            'WebhookMoova' => array(
-                'description' => 'This was created by de Moova module to change order statuses',
-                'specific_management' => true
-            ),
-        );
+        return [
+            'WebhookMoova' => [
+                'description' => 'Moova shipment notices',
+                'specific_management' => true,
+                'forbidden_method' => ['GET', 'PUT', 'PATCH', 'DELETE', 'HEAD'],
+            ],
+        ];
     }
 
     public function hookDisplayHeader()
     {
-        $key = Configuration::get('GOOGLE_API_KEY', '');
-        //$mapEnabled = Configuration::get('IS_MAP_ENABLED_CHECKOUT', false);
-        if ($key) {
-            Media::addJsDef(array('moova' => array(
-                'key' => $key
-                //'mapEnabled' => $mapEnabled
-            )));
-            $this->context->controller->registerJavascript('moova', $this->_path . 'views/js/checkout.js');
+        $key = Configuration::get('GOOGLE_API_KEY');
+        if ($key && in_array($this->context->controller->php_self, ['order', 'address'], true)) {
+            Media::addJsDef(['moova' => ['key' => $key]]);
+            $this->context->controller->registerJavascript('moova', 'modules/moova/views/js/checkout.js');
         }
+    }
+
+    private function isOrdersPage()
+    {
+        $controller = $this->context->controller;
+
+        return ($controller && isset($controller->controller_name) && $controller->controller_name === 'AdminOrders')
+            || Tools::getValue('controller') === 'AdminOrders';
+    }
+
+    public function hookDisplayBackOfficeHeader()
+    {
+        if (!$this->isOrdersPage()) {
+            return '';
+        }
+        $this->context->smarty->assign([
+            'moova_css' => $this->_path . 'views/css/moova.css?v=' . $this->version,
+            'moova_js' => $this->_path . 'views/js/orders.js?v=' . $this->version,
+            'moova_orders' => json_encode([
+                'url' => $this->context->link->getAdminLink('AdminMoovaOrder', true, [], ['ajax' => 1]),
+                'texts' => MoovaShipmentView::bulkTexts(),
+            ], JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT),
+        ]);
+
+        return $this->fetch('module:moova/views/templates/hook/orders_header.tpl');
+    }
+
+    public function hookDisplayAdminOrderSide($params)
+    {
+        $order = new Order((int) $params['id_order']);
+
+        return Validate::isLoadedObject($order) ? MoovaShipmentView::box($order) : '';
+    }
+
+    public function hookActionOrderGridDefinitionModifier($params)
+    {
+        MoovaOrdersGrid::define($params['definition']);
+    }
+
+    public function hookActionOrderGridDataModifier($params)
+    {
+        $params['data'] = MoovaOrdersGrid::fill($params['data']);
     }
 }

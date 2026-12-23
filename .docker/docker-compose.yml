@@ -1,0 +1,36 @@
+services:
+  db:
+    image: mariadb:11.4
+    environment:
+      MARIADB_ROOT_PASSWORD: prestashop
+      MARIADB_DATABASE: prestashop
+    volumes:
+      - db:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      interval: 5s
+      retries: 30
+
+  prestashop:
+    image: prestashop/prestashop:${PS_VERSION:-9.2.2-apache}
+    depends_on:
+      db:
+        condition: service_healthy
+    ports:
+      - "127.0.0.1:${PS_PORT:-8092}:80"
+    environment:
+      DB_SERVER: db
+      DB_NAME: prestashop
+      DB_PASSWD: prestashop
+      PS_INSTALL_AUTO: 1
+      PS_DOMAIN: localhost:${PS_PORT:-8092}
+      PS_FOLDER_ADMIN: admin-dev
+      PS_FOLDER_INSTALL: install-dev
+      PS_LANGUAGE: es
+      PS_COUNTRY: AR
+      PS_DEV_MODE: 1
+    volumes:
+      - ..:/var/www/html/modules/moova
+
+volumes:
+  db:
