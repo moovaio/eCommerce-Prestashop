@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Asistente paso 5: probar una cotización</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;font-family:Roboto,"Helvetica Neue",Arial,sans-serif;color:#212529;background:#eff1f2}
+a{color:#1a65c4;text-decoration:none}a:hover{color:#0f4a94;text-decoration:underline}
+.ps a:hover{color:#25b9d7;text-decoration:none}
+button,input,select{font-family:inherit}button{cursor:pointer}
+label{font-size:13px;font-weight:500;color:#343a40}
+input[type=text],select{border:1px solid #7f8b97;border-radius:4px;padding:10px 12px;font-size:14px;color:#212529;background:#fff;box-sizing:border-box;width:100%}
+</style>
+</helmet>
+<div style="display: flex; flex-wrap: wrap; align-items: stretch; min-height: 100vh">
+<nav class="ps" aria-label="Menú de PrestaShop" style="flex: 1 1 190px; background: #363a41; padding: 12px 0; font-size: 14px; display: flex; flex-direction: column">
+<span style="padding: 6px 14px 14px; color: #fff; font-weight: 500">Lumen Hogar</span>
+<a href="#" style="padding: 8px 14px; color: #e4e6e8">Inicio</a>
+<span style="padding: 14px 14px 4px; font-size: 11px; letter-spacing: .08em; text-transform: uppercase; font-weight: 700; color: #b3b8bd">Vender</span>
+<a href="Pedidos.dc.html" style="padding: 8px 14px; color: #e4e6e8">Pedidos</a>
+<a href="#" style="padding: 8px 14px; color: #e4e6e8">Catálogo</a>
+<a href="#" style="padding: 8px 14px; color: #e4e6e8">Clientes</a>
+<span style="padding: 14px 14px 4px; font-size: 11px; letter-spacing: .08em; text-transform: uppercase; font-weight: 700; color: #b3b8bd">Personalizar</span>
+<a href="#" style="padding: 8px 14px; color: #e4e6e8">Módulos</a>
+<a href="#" style="padding: 8px 14px; color: #e4e6e8">Transporte</a>
+<a href="Inicio.dc.html" style="padding: 8px 14px 8px 11px; color: #fff; background: #202226; border-left: 3px solid #25b9d7; font-weight: 500">Moova</a>
+<div style="background: #202226; display: flex; flex-direction: column; padding: 2px 0 8px; font-size: 13px">
+<a href="Inicio.dc.html" style="padding: 5px 14px 5px 26px; color: #bec0c2">Inicio</a>
+<a href="Main.dc.html" aria-current="page" style="padding: 5px 14px 5px 26px; color: #fff; font-weight: 500">Configuración</a>
+<a href="#" style="padding: 5px 14px 5px 26px; color: #bec0c2">Registros</a>
+</div>
+<span style="padding: 14px 14px 4px; font-size: 11px; letter-spacing: .08em; text-transform: uppercase; font-weight: 700; color: #b3b8bd">Configurar</span>
+<a href="#" style="padding: 8px 14px; color: #e4e6e8">Parámetros de la tienda</a>
+</nav>
+<main style="flex: 999 1 560px; min-width: 0; padding: 28px 32px 48px; box-sizing: border-box">
+<div style="max-width: 1040px; margin: 0 auto; display: flex; flex-direction: column; gap: 24px">
+<header style="display: flex; flex-wrap: wrap; align-items: center; gap: 14px">
+<span style="background: #2f7fe0; border-radius: 6px; padding: 11px 14px; display: flex"><img src="/_blob/55729fd6217bbcda47c6ee34591c7864" alt="Moova" style="height: 16px; display: block"></span>
+<div style="flex: 1 1 280px; display: flex; flex-direction: column; gap: 2px"><h1 style="margin: 0; font-size: 26px; font-weight: 400">Configurá Moova en tu tienda</h1><span style="font-size: 14px; color: #4a5560">Son 5 pasos. Guardá cada uno y avanzá o volvé cuando quieras.</span></div>
+<a href="Inicio.dc.html" style="font-size: 14px">Ver todos los pasos</a>
+<a href="#" style="font-size: 14px">Guía con capturas</a>
+</header>
+<ol style="list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px">
+<li style="display: flex; gap: 10px; align-items: center; border-top: 4px solid #2e7d32; padding-top: 12px"><span aria-hidden="true" style="width: 28px; height: 28px; border-radius: 50%; background: #2e7d32; color: #fff; display: flex; align-items: center; justify-content: center; flex: none"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M2.5 7.5l3 3 6-6.5"></path></svg></span><span style="display: flex; flex-direction: column; gap: 1px; min-width: 0"><a href="Main.dc.html" style="font-size: 15px; font-weight: 500; color: #1b5e20">Conectar</a><span style="font-size: 13px; color: #55616d">Producción · conectada</span></span></li>
+<li style="display: flex; gap: 10px; align-items: center; border-top: 4px solid #2e7d32; padding-top: 12px"><span aria-hidden="true" style="width: 28px; height: 28px; border-radius: 50%; background: #2e7d32; color: #fff; display: flex; align-items: center; justify-content: center; flex: none"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M2.5 7.5l3 3 6-6.5"></path></svg></span><span style="display: flex; flex-direction: column; gap: 1px; min-width: 0"><a href="Origen.dc.html" style="font-size: 15px; font-weight: 500; color: #1b5e20">Origen</a><span style="font-size: 13px; color: #55616d">Lavalleja 297, CABA</span></span></li>
+<li style="display: flex; gap: 10px; align-items: center; border-top: 4px solid #2e7d32; padding-top: 12px"><span aria-hidden="true" style="width: 28px; height: 28px; border-radius: 50%; background: #2e7d32; color: #fff; display: flex; align-items: center; justify-content: center; flex: none"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M2.5 7.5l3 3 6-6.5"></path></svg></span><span style="display: flex; flex-direction: column; gap: 1px; min-width: 0"><a href="Checkout.dc.html" style="font-size: 15px; font-weight: 500; color: #1b5e20">Checkout</a><span style="font-size: 13px; color: #55616d">Regular y Día siguiente</span></span></li>
+<li style="display: flex; gap: 10px; align-items: center; border-top: 4px solid #2e7d32; padding-top: 12px"><span aria-hidden="true" style="width: 28px; height: 28px; border-radius: 50%; background: #2e7d32; color: #fff; display: flex; align-items: center; justify-content: center; flex: none"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M2.5 7.5l3 3 6-6.5"></path></svg></span><span style="display: flex; flex-direction: column; gap: 1px; min-width: 0"><a href="Estados.dc.html" style="font-size: 15px; font-weight: 500; color: #1b5e20">Estados</a><span style="font-size: 13px; color: #55616d">Pedido y envío al día</span></span></li>
+<li aria-current="step" style="display: flex; gap: 10px; align-items: center; border-top: 4px solid #2f7fe0; padding-top: 12px"><span aria-hidden="true" style="width: 28px; height: 28px; border-radius: 50%; background: #1a65c4; color: #fff; font-weight: 700; font-size: 14px; display: flex; align-items: center; justify-content: center; flex: none">5</span><span style="display: flex; flex-direction: column; gap: 1px; min-width: 0"><span style="font-size: 15px; font-weight: 500; color: #114a8f">Probar</span><span style="font-size: 13px; color: #55616d">Una cotización de prueba</span></span></li>
+</ol>
+<section style="background: #fff; border: 1px solid #dfe3e7; border-radius: 6px; padding: 28px; display: flex; flex-wrap: wrap; gap: 28px">
+<div style="flex: 999 1 380px; min-width: 0; display: flex; flex-direction: column; gap: 16px">
+<div style="display: flex; flex-direction: column; gap: 6px"><h2 style="margin: 0; font-size: 20px; font-weight: 500">Probá una cotización</h2><p style="margin: 0; font-size: 14px; line-height: 1.5; color: #4a5560">Hacemos la misma consulta que hace el checkout, sin crear ningún pedido ni envío.</p></div>
+<div style="display: flex; flex-direction: column; gap: 6px"><label for="l-dest">Dirección de entrega</label><input id="l-dest" type="text" value="Honduras 4820, Palermo, Buenos Aires"></div>
+<div style="display: flex; flex-direction: column; gap: 6px"><label for="l-prod">Producto</label><select id="l-prod"><option>Lámpara de pie Nórdica · 2 kg · 30 × 30 × 150 cm</option><option>Velador Aura · 0,8 kg · 20 × 20 × 35 cm</option></select><span style="font-size: 12px; color: #55616d">Usamos el peso y las medidas que tiene cargados el producto.</span></div>
+<div><button type="button" onClick="{{quote}}" style="background: #2e7d32; border: 0; color: #fff; padding: 11px 24px; border-radius: 22px; font-size: 14px; font-weight: 500">Cotizar</button></div>
+</div>
+<div style="flex: 1 1 340px; min-width: 0; display: flex; flex-direction: column; gap: 12px">
+<sc-if value="{{pending}}" hint-placeholder-val="{{true}}">
+<div style="background: #f5f6f8; border-radius: 6px; padding: 24px 20px; display: flex; flex-direction: column; gap: 8px; font-size: 14px; color: #4a5560; line-height: 1.5"><strong style="font-weight: 500; color: #343a40">Todavía no cotizaste</strong><span>Acá vas a ver las mismas opciones y precios que le aparecen al comprador en el checkout.</span><span style="font-size: 13px">Si no sale ningún precio, te decimos qué falta: la dirección, la zona o los datos del producto.</span></div>
+</sc-if>
+<sc-if value="{{quoted}}" hint-placeholder-val="{{false}}">
+<div role="status" style="background: #e3f3e6; border: 1px solid #a9d3b0; border-radius: 6px; padding: 16px 18px; display: flex; flex-direction: column; gap: 12px; color: #1b5e20">
+<div style="display: flex; gap: 10px; align-items: center"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" style="flex: none"><circle cx="10" cy="10" r="8"></circle><path d="M6.5 10.5l2.4 2.4 4.6-5"></path></svg><strong style="font-weight: 500; font-size: 15px">Funciona: el comprador vería esto</strong></div>
+<div style="background: #fff; border: 1px solid #a9d3b0; border-radius: 4px; color: #212529; font-size: 14px; display: flex; flex-direction: column">
+<div style="display: flex; justify-content: space-between; gap: 12px; padding: 10px 12px"><span>Envío a domicilio</span><strong style="font-weight: 500; white-space: nowrap">$ 3.450</strong></div>
+<div style="display: flex; justify-content: space-between; gap: 12px; padding: 10px 12px; border-top: 1px solid #e3e7eb"><span>Envío al día siguiente</span><strong style="font-weight: 500; white-space: nowrap">$ 5.500</strong></div>
+</div>
+<span style="font-size: 13px">Zona de envío detectada: CABA.</span>
+</div>
+</sc-if>
+</div>
+</section>
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px">
+<a href="Estados.dc.html" style="background: #fff; border: 1px solid #7f8b97; color: #343a40; padding: 10px 20px; border-radius: 22px; font-size: 14px; text-decoration: none">← Volver</a>
+<a href="Inicio.dc.html" style="background: #2e7d32; color: #fff; padding: 11px 24px; border-radius: 22px; font-size: 14px; font-weight: 500; text-decoration: none">Terminar</a>
+</div>
+</div>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":640}}'>
+class Component extends DCLogic {
+renderVals() {
+const quoted = !!(this.state || {}).quoted;
+return { quoted: quoted, pending: !quoted, quote: () => this.setState({ quoted: true }) };
+}
+}
+</script>
+</body>
+</html>

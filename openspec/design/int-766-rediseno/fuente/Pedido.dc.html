@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Pedido de PrestaShop con la caja de Moova</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;font-family:Roboto,"Helvetica Neue",Arial,sans-serif;color:#212529;background:#eff1f2}
+a{color:#1a65c4;text-decoration:none}a:hover{color:#0f4a94;text-decoration:underline}
+.ps a:hover{color:#25b9d7;text-decoration:none}
+button,select{font-family:inherit}button{cursor:pointer}
+label{font-size:13px;font-weight:500;color:#343a40}
+select{border:1px solid #7f8b97;border-radius:4px;padding:9px 10px;font-size:14px;color:#212529;background:#fff;box-sizing:border-box;width:100%}
+.t{border-collapse:separate;border-spacing:0;overflow:clip;width:100%;border:1px solid #e3e7eb;border-radius:4px}
+.t th{font-size:11px;letter-spacing:.08em;text-transform:uppercase;font-weight:700;color:#3d4852;text-align:left;padding:10px 12px;background:#f5f6f8}
+.t td{padding:12px;border-top:1px solid #e3e7eb;vertical-align:middle;font-size:14px}
+</style>
+</helmet>
+<div style="display: flex; flex-wrap: wrap; align-items: stretch; min-height: 100vh">
+<nav class="ps" aria-label="Menú de PrestaShop" style="flex: 1 1 190px; background: #363a41; padding: 12px 0; font-size: 14px; display: flex; flex-direction: column">
+<span style="padding: 6px 14px 14px; color: #fff; font-weight: 500">Lumen Hogar</span>
+<a href="#" style="padding: 8px 14px; color: #e4e6e8">Inicio</a>
+<span style="padding: 14px 14px 4px; font-size: 11px; letter-spacing: .08em; text-transform: uppercase; font-weight: 700; color: #b3b8bd">Vender</span>
+<a href="Pedidos.dc.html" style="padding: 8px 14px 8px 11px; color: #fff; background: #202226; border-left: 3px solid #25b9d7; font-weight: 500">Pedidos</a>
+<div style="background: #202226; display: flex; flex-direction: column; padding: 2px 0 8px; font-size: 13px">
+<a href="Pedidos.dc.html" aria-current="page" style="padding: 5px 14px 5px 26px; color: #fff; font-weight: 500">Pedidos</a>
+<a href="#" style="padding: 5px 14px 5px 26px; color: #bec0c2">Facturas</a>
+<a href="#" style="padding: 5px 14px 5px 26px; color: #bec0c2">Carritos de compra</a>
+</div>
+<a href="#" style="padding: 8px 14px; color: #e4e6e8">Catálogo</a>
+<a href="#" style="padding: 8px 14px; color: #e4e6e8">Clientes</a>
+<span style="padding: 14px 14px 4px; font-size: 11px; letter-spacing: .08em; text-transform: uppercase; font-weight: 700; color: #b3b8bd">Personalizar</span>
+<a href="#" style="padding: 8px 14px; color: #e4e6e8">Módulos</a>
+<a href="#" style="padding: 8px 14px; color: #e4e6e8">Transporte</a>
+<a href="Inicio.dc.html" style="padding: 8px 14px; color: #e4e6e8">Moova</a>
+<span style="padding: 14px 14px 4px; font-size: 11px; letter-spacing: .08em; text-transform: uppercase; font-weight: 700; color: #b3b8bd">Configurar</span>
+<a href="#" style="padding: 8px 14px; color: #e4e6e8">Parámetros de la tienda</a>
+</nav>
+<main style="flex: 999 1 560px; min-width: 0; padding: 28px 32px 48px; box-sizing: border-box">
+<div style="max-width: 1040px; margin: 0 auto; display: flex; flex-direction: column; gap: 20px">
+<div style="display: flex; flex-direction: column; gap: 8px"><a href="Pedidos.dc.html" style="font-size: 14px">← Pedidos</a><h1 style="margin: 0; font-size: 26px; font-weight: 400">Pedido XKBKNABJK de Julián Sosa</h1></div>
+<div style="display: flex; flex-wrap: wrap; gap: 22px; align-items: flex-start">
+<div style="flex: 999 1 520px; min-width: 0; display: flex; flex-direction: column; gap: 22px">
+<section style="background: #fff; border: 1px solid #dfe3e7; border-radius: 6px; padding: 24px 28px; display: flex; flex-direction: column; gap: 18px">
+<div style="display: flex; flex-direction: column; gap: 4px"><h2 style="margin: 0; font-size: 20px; font-weight: 500">Pedido #1043</h2><span style="font-size: 13px; color: #55616d">Pago por transferencia bancaria · 16 de diciembre de 2026, 10:12</span></div>
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; font-size: 14px; line-height: 1.5">
+<div style="display: flex; flex-direction: column; gap: 6px"><strong style="font-weight: 500">General</strong><label for="p-est">Estado</label><select id="p-est"><option>Pago aceptado</option><option>Preparación en curso</option><option>Enviado</option><option>Entregado</option></select><span style="color: #4a5560">Cliente: Julián Sosa</span></div>
+<div style="display: flex; flex-direction: column; gap: 6px"><strong style="font-weight: 500">Dirección de facturación</strong><span style="color: #4a5560">Julián Sosa<br>Honduras 4820, 3 B<br>Palermo, Buenos Aires<br>julian.sosa@ejemplo.com</span></div>
+<div style="display: flex; flex-direction: column; gap: 6px"><strong style="font-weight: 500">Dirección de entrega</strong><span style="color: #4a5560">Julián Sosa<br>Honduras 4820, 3 B<br>Palermo, Buenos Aires<br>C1414</span></div>
+</div>
+</section>
+<section style="background: #fff; border: 1px solid #dfe3e7; border-radius: 6px; padding: 24px 28px; display: flex; flex-direction: column; gap: 14px">
+<h2 style="margin: 0; font-size: 18px; font-weight: 500">Productos</h2>
+<div style="overflow-x: auto">
+<table class="t" style="min-width: 480px">
+<thead><tr><th scope="col" style="width: 55%">Producto</th><th scope="col" style="width: 15%">Precio</th><th scope="col" style="width: 12%">Cant.</th><th scope="col" style="width: 18%">Total</th></tr></thead>
+<tbody>
+<tr><td>Lámpara de pie Nórdica<br><span style="font-size: 12px; color: #55616d">2 kg · 30 × 30 × 150 cm</span></td><td>$ 48.900</td><td>1</td><td>$ 48.900</td></tr>
+<tr><td><div style="display: flex; flex-direction: column; gap: 3px"><span>Envío: {{shipLine}}</span><sc-if value="{{hasShipment}}" hint-placeholder-val="{{false}}"><span style="font-size: 12px; color: #55616d">Envío 3fa85f64 · <a href="#">Seguimiento</a></span></sc-if></div></td><td>$ 0</td><td><br></td><td>$ 0</td></tr>
+</tbody>
+<tfoot><tr><td style="font-weight: 500">Total del pedido</td><td><br></td><td><br></td><td style="font-weight: 500">$ 48.900</td></tr></tfoot>
+</table>
+</div>
+</section>
+</div>
+<div style="flex: 1 1 300px; min-width: 0; display: flex; flex-direction: column; gap: 22px">
+<section aria-label="Moova" style="background: #fff; border: 1px solid #dfe3e7; border-radius: 6px; display: flex; flex-direction: column">
+<div style="display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 14px 18px; border-bottom: 1px solid #e3e7eb"><span style="background: #2f7fe0; border-radius: 4px; padding: 7px 9px; display: flex"><img src="/_blob/55729fd6217bbcda47c6ee34591c7864" alt="Moova" style="height: 11px; display: block"></span><span style="{{pillStyle}}">{{pill}}</span></div>
+<div style="padding: 18px; display: flex; flex-direction: column; gap: 14px">
+<sc-if value="{{isNone}}" hint-placeholder-val="{{true}}">
+<p style="margin: 0; font-size: 14px; line-height: 1.5; color: #343a40">El comprador eligió <strong style="font-weight: 500">Retiro en tienda</strong>, por eso este pedido no tiene envío.</p>
+<div style="display: flex; flex-direction: column; gap: 6px"><label for="m-serv">Si querés mandarlo con Moova, elegí el servicio</label><select id="m-serv"><option>Regular</option><option>Día siguiente</option></select></div>
+<button type="button" onClick="{{create}}" style="background: #2e7d32; border: 0; color: #fff; padding: 12px 20px; border-radius: 22px; font-size: 14px; font-weight: 500">Crear envío en Moova</button>
+<span style="font-size: 12px; color: #55616d; line-height: 1.45">Usamos la dirección de envío del pedido. No cambia lo que pagó el comprador.</span>
+</sc-if>
+<sc-if value="{{isErr}}" hint-placeholder-val="{{false}}">
+<div role="alert" style="background: #fdecea; border: 1px solid #f1b5b0; border-radius: 6px; padding: 12px 14px; color: #8c1d18; font-size: 14px; line-height: 1.45; display: flex; flex-direction: column; gap: 4px"><strong style="font-weight: 500">No pudimos crear el envío</strong><span>A la dirección de envío le falta la altura de la calle. Corregila en el pedido y volvé a intentar.</span></div>
+<button type="button" onClick="{{create}}" style="background: #2e7d32; border: 0; color: #fff; padding: 12px 20px; border-radius: 22px; font-size: 14px; font-weight: 500">Reintentar</button>
+<a href="#" style="font-size: 13px">Ver el detalle en Registros</a>
+</sc-if>
+<sc-if value="{{hasShipment}}" hint-placeholder-val="{{false}}">
+<dl style="margin: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px 12px; font-size: 14px"><dt style="color: #55616d">Envío</dt><dd style="margin: 0; font-weight: 500">3fa85f64</dd><dt style="color: #55616d">Servicio</dt><dd style="margin: 0">Regular</dd></dl>
+<ol aria-label="Avance del envío" style="list-style: none; margin: 0; padding: 12px 14px; background: #f5f6f8; border-radius: 6px; display: flex; flex-direction: column; gap: 8px; font-size: 13px">
+<li style="display: flex; gap: 8px; align-items: center; color: #1b5e20; font-weight: 500"><span aria-hidden="true" style="width: 10px; height: 10px; border-radius: 50%; background: #2e7d32; flex: none"></span>Envío creado</li>
+<li style="{{step2Style}}"><span aria-hidden="true" style="{{dot2Style}}"></span>Listo para retirar</li>
+<li style="display: flex; gap: 8px; align-items: center; color: #55616d"><span aria-hidden="true" style="width: 10px; height: 10px; border-radius: 50%; border: 2px solid #7f8b97; box-sizing: border-box; flex: none"></span>Retirado</li>
+<li style="display: flex; gap: 8px; align-items: center; color: #55616d"><span aria-hidden="true" style="width: 10px; height: 10px; border-radius: 50%; border: 2px solid #7f8b97; box-sizing: border-box; flex: none"></span>En camino</li>
+<li style="display: flex; gap: 8px; align-items: center; color: #55616d"><span aria-hidden="true" style="width: 10px; height: 10px; border-radius: 50%; border: 2px solid #7f8b97; box-sizing: border-box; flex: none"></span>Entregado</li>
+</ol>
+<sc-if value="{{isCreated}}" hint-placeholder-val="{{false}}">
+<button type="button" onClick="{{ready}}" style="background: #2e7d32; border: 0; color: #fff; padding: 12px 20px; border-radius: 22px; font-size: 14px; font-weight: 500">Avisar que está listo para retirar</button>
+<span style="font-size: 12px; color: #55616d; line-height: 1.45">Moova manda a retirarlo recién cuando avisás.</span>
+</sc-if>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px">
+<a href="#" style="background: #fff; border: 1px solid #1a65c4; color: #114a8f; padding: 9px 10px; border-radius: 22px; font-size: 14px; font-weight: 500; text-decoration: none; text-align: center">Ver etiqueta</a>
+<a href="#" style="background: #fff; border: 1px solid #1a65c4; color: #114a8f; padding: 9px 10px; border-radius: 22px; font-size: 14px; font-weight: 500; text-decoration: none; text-align: center">Seguimiento</a>
+</div>
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; font-size: 13px; color: #55616d; border-top: 1px solid #e3e7eb; padding-top: 12px"><span>Actualizado hoy, 10:14</span><button type="button" style="background: none; border: 0; padding: 0; color: #1a65c4; font-size: 13px; font-weight: 500">Actualizar estado</button></div>
+</sc-if>
+</div>
+</section>
+<section style="background: #fff; border: 1px solid #dfe3e7; border-radius: 6px; padding: 18px; display: flex; flex-direction: column; gap: 12px">
+<h2 style="margin: 0; font-size: 15px; font-weight: 500">Cliente</h2>
+<span style="font-size: 14px; line-height: 1.5; color: #4a5560">Julián Sosa<br>julian.sosa@ejemplo.com<br>3 pedidos validados</span>
+</section>
+</div>
+</div>
+</div>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"estado":{"editor":"enum","options":["Sin envío","Con error","Envío creado","Listo para retirar"],"default":"Sin envío"},"$preview":{"width":1280,"height":800}}'>
+class Component extends DCLogic {
+renderVals() {
+const fromProp = { 'Con error': 'err', 'Envío creado': 'created', 'Listo para retirar': 'ready' }[this.props.estado] || 'none';
+const st = (this.state || {}).st || fromProp;
+const pills = { none: ['Sin envío', '#eceff2', '#3d4852'], err: ['No se pudo crear', '#fdecea', '#8c1d18'], created: ['Falta avisar que está listo', '#fff1cc', '#6b4300'], ready: ['Esperando retiro', '#e3f3e6', '#1b5e20'] }[st];
+const isReady = st === 'ready';
+return {
+isNone: st === 'none', isErr: st === 'err', isCreated: st === 'created', hasShipment: st === 'created' || isReady,
+pill: pills[0], pillStyle: 'font-size:12px;font-weight:500;padding:4px 12px;border-radius:12px;white-space:nowrap;background:' + pills[1] + ';color:' + pills[2],
+shipLine: (st === 'created' || isReady) ? 'Moova · Regular' : 'Retiro en tienda',
+step2Style: 'display:flex;gap:8px;align-items:center;' + (isReady ? 'color:#1b5e20;font-weight:500' : 'color:#55616d'),
+dot2Style: 'width:10px;height:10px;border-radius:50%;box-sizing:border-box;flex:none;' + (isReady ? 'background:#2e7d32' : 'border:2px solid #7f8b97'),
+create: () => this.setState({ st: 'created' }),
+ready: () => this.setState({ st: 'ready' }),
+};
+}
+}
+</script>
+</body>
+</html>
