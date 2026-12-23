@@ -1,0 +1,258 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Asistente paso 3: checkout y precios</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;font-family:Roboto,"Helvetica Neue",Arial,sans-serif;color:#212529;background:#eff1f2}
+a{color:#1a65c4;text-decoration:none}a:hover{color:#0f4a94;text-decoration:underline}
+.ps a:hover{color:#25b9d7;text-decoration:none}
+button,input,select{font-family:inherit}button{cursor:pointer}
+label{font-size:13px;font-weight:500;color:#343a40}
+input[type=text],input[type=number]{border:1px solid #7f8b97;border-radius:4px;padding:10px 12px;font-size:14px;color:#212529;background:#fff;box-sizing:border-box;width:100%}
+summary{cursor:pointer;font-size:14px;font-weight:500;color:#1a65c4}
+select{border:1px solid #7f8b97;border-radius:4px;padding:9px 10px;font-size:14px;color:#212529;background:#fff;box-sizing:border-box;width:100%;font-family:inherit}
+.t{border-collapse:separate;border-spacing:0;overflow:clip;width:100%;border:1px solid #e3e7eb;border-radius:4px}
+.t th{font-size:11px;letter-spacing:.08em;text-transform:uppercase;font-weight:700;color:#3d4852;text-align:left;padding:10px 12px;background:#f5f6f8}
+.t td{padding:10px 12px;border-top:1px solid #e3e7eb;vertical-align:middle;font-size:14px}
+</style>
+</helmet>
+<div style="display: flex; flex-wrap: wrap; align-items: stretch; min-height: 100vh">
+<nav class="ps" aria-label="Menú de PrestaShop" style="flex: 1 1 190px; background: #363a41; padding: 12px 0; font-size: 14px; display: flex; flex-direction: column">
+<span style="padding: 6px 14px 14px; color: #fff; font-weight: 500">Lumen Hogar</span>
+<a href="#" style="padding: 8px 14px; color: #e4e6e8">Inicio</a>
+<span style="padding: 14px 14px 4px; font-size: 11px; letter-spacing: .08em; text-transform: uppercase; font-weight: 700; color: #b3b8bd">Vender</span>
+<a href="Pedidos.dc.html" style="padding: 8px 14px; color: #e4e6e8">Pedidos</a>
+<a href="#" style="padding: 8px 14px; color: #e4e6e8">Catálogo</a>
+<a href="#" style="padding: 8px 14px; color: #e4e6e8">Clientes</a>
+<span style="padding: 14px 14px 4px; font-size: 11px; letter-spacing: .08em; text-transform: uppercase; font-weight: 700; color: #b3b8bd">Personalizar</span>
+<a href="#" style="padding: 8px 14px; color: #e4e6e8">Módulos</a>
+<a href="#" style="padding: 8px 14px; color: #e4e6e8">Transporte</a>
+<a href="Inicio.dc.html" style="padding: 8px 14px 8px 11px; color: #fff; background: #202226; border-left: 3px solid #25b9d7; font-weight: 500">Moova</a>
+<div style="background: #202226; display: flex; flex-direction: column; padding: 2px 0 8px; font-size: 13px">
+<a href="Inicio.dc.html" style="padding: 5px 14px 5px 26px; color: #bec0c2">Inicio</a>
+<a href="Main.dc.html" aria-current="page" style="padding: 5px 14px 5px 26px; color: #fff; font-weight: 500">Configuración</a>
+<a href="#" style="padding: 5px 14px 5px 26px; color: #bec0c2">Registros</a>
+</div>
+<span style="padding: 14px 14px 4px; font-size: 11px; letter-spacing: .08em; text-transform: uppercase; font-weight: 700; color: #b3b8bd">Configurar</span>
+<a href="#" style="padding: 8px 14px; color: #e4e6e8">Parámetros de la tienda</a>
+</nav>
+<main style="flex: 999 1 560px; min-width: 0; padding: 28px 32px 48px; box-sizing: border-box">
+<div style="max-width: 1040px; margin: 0 auto; display: flex; flex-direction: column; gap: 24px">
+<header style="display: flex; flex-wrap: wrap; align-items: center; gap: 14px">
+<span style="background: #2f7fe0; border-radius: 6px; padding: 11px 14px; display: flex"><img src="/_blob/55729fd6217bbcda47c6ee34591c7864" alt="Moova" style="height: 16px; display: block"></span>
+<div style="flex: 1 1 280px; display: flex; flex-direction: column; gap: 2px"><h1 style="margin: 0; font-size: 26px; font-weight: 400">Configurá Moova en tu tienda</h1><span style="font-size: 14px; color: #4a5560">Son 5 pasos. Guardá cada uno y avanzá o volvé cuando quieras.</span></div>
+<a href="Inicio.dc.html" style="font-size: 14px">Ver todos los pasos</a>
+<a href="#" style="font-size: 14px">Guía con capturas</a>
+</header>
+<ol style="list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px">
+<li style="display: flex; gap: 10px; align-items: center; border-top: 4px solid #2e7d32; padding-top: 12px"><span aria-hidden="true" style="width: 28px; height: 28px; border-radius: 50%; background: #2e7d32; color: #fff; display: flex; align-items: center; justify-content: center; flex: none"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M2.5 7.5l3 3 6-6.5"></path></svg></span><span style="display: flex; flex-direction: column; gap: 1px; min-width: 0"><a href="Main.dc.html" style="font-size: 15px; font-weight: 500; color: #1b5e20">Conectar</a><span style="font-size: 13px; color: #55616d">Producción · conectada</span></span></li>
+<li style="display: flex; gap: 10px; align-items: center; border-top: 4px solid #2e7d32; padding-top: 12px"><span aria-hidden="true" style="width: 28px; height: 28px; border-radius: 50%; background: #2e7d32; color: #fff; display: flex; align-items: center; justify-content: center; flex: none"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M2.5 7.5l3 3 6-6.5"></path></svg></span><span style="display: flex; flex-direction: column; gap: 1px; min-width: 0"><a href="Origen.dc.html" style="font-size: 15px; font-weight: 500; color: #1b5e20">Origen</a><span style="font-size: 13px; color: #55616d">Lavalleja 297, CABA</span></span></li>
+<li aria-current="step" style="display: flex; gap: 10px; align-items: center; border-top: 4px solid #2f7fe0; padding-top: 12px"><span aria-hidden="true" style="width: 28px; height: 28px; border-radius: 50%; background: #1a65c4; color: #fff; font-weight: 700; font-size: 14px; display: flex; align-items: center; justify-content: center; flex: none">3</span><span style="display: flex; flex-direction: column; gap: 1px; min-width: 0"><span style="font-size: 15px; font-weight: 500; color: #114a8f">Checkout</span><span style="font-size: 13px; color: #55616d">Qué ve tu comprador</span></span></li>
+<li style="display: flex; gap: 10px; align-items: center; border-top: 4px solid #c9d0d7; padding-top: 12px"><span aria-hidden="true" style="width: 28px; height: 28px; border-radius: 50%; background: #e3e7eb; color: #3d4852; font-weight: 700; font-size: 14px; display: flex; align-items: center; justify-content: center; flex: none">4</span><span style="display: flex; flex-direction: column; gap: 1px; min-width: 0"><span style="font-size: 15px; font-weight: 500; color: #55616d">Estados</span><span style="font-size: 13px; color: #55616d">Pedido y envío al día</span></span></li>
+<li style="display: flex; gap: 10px; align-items: center; border-top: 4px solid #c9d0d7; padding-top: 12px"><span aria-hidden="true" style="width: 28px; height: 28px; border-radius: 50%; background: #e3e7eb; color: #3d4852; font-weight: 700; font-size: 14px; display: flex; align-items: center; justify-content: center; flex: none">5</span><span style="display: flex; flex-direction: column; gap: 1px; min-width: 0"><span style="font-size: 15px; font-weight: 500; color: #55616d">Probar</span><span style="font-size: 13px; color: #55616d">Una cotización de prueba</span></span></li>
+</ol>
+<div style="display: flex; flex-wrap: wrap; gap: 24px; align-items: flex-start">
+<div style="flex: 999 1 520px; min-width: 0; display: flex; flex-direction: column; gap: 16px">
+<div style="display: flex; flex-direction: column; gap: 6px"><h2 style="margin: 0; font-size: 20px; font-weight: 500">Tus envíos, uno por uno</h2><p style="margin: 0; font-size: 14px; line-height: 1.5; color: #4a5560">Moova tiene dos tipos de envío: Regular y Día siguiente. Cada uno es un transportista de PrestaShop que creamos por vos, con su propio texto, sus zonas y su precio. Lo que cambiás en uno no toca al otro.</p></div>
+<section aria-label="Envío: Regular" style="{{r_cardStyle}}">
+<div style="display: flex; flex-wrap: wrap; gap: 12px 16px; align-items: center; padding: 16px 24px">
+<button type="button" aria-pressed="{{r_on}}" aria-label="Ofrecer envío regular" onClick="{{r_toggle}}" style="{{r_tgStyle}}"><span style="width: 20px; height: 20px; border-radius: 50%; background: #fff; display: block"></span></button>
+<div style="flex: 1 1 260px; min-width: 0; display: flex; flex-direction: column; gap: 8px">
+<h3 style="{{r_nameStyle}}">Regular</h3>
+<sc-if value="{{r_showSum}}" hint-placeholder-val="{{false}}"><div style="display: flex; flex-wrap: wrap; gap: 6px"><span style="{{r_sumZonesStyle}}">{{r_sumZones}}</span><span style="font-size: 12px; font-weight: 500; padding: 4px 10px; border-radius: 12px; background: #eceff2; color: #3d4852; white-space: nowrap">{{r_sumPrice}}</span><sc-if value="{{r_free}}" hint-placeholder-val="{{false}}"><span style="font-size: 12px; font-weight: 500; padding: 4px 10px; border-radius: 12px; background: #eceff2; color: #3d4852; white-space: nowrap">Gratis desde $ 80.000</span></sc-if></div></sc-if>
+<sc-if value="{{r_isOff}}" hint-placeholder-val="{{false}}"><span style="font-size: 13px; color: #55616d">No lo ofrecés en el checkout. Activalo para configurarlo.</span></sc-if>
+</div>
+<sc-if value="{{r_isOn}}" hint-placeholder-val="{{true}}"><button type="button" aria-expanded="{{r_openStr}}" onClick="{{r_toggleOpen}}" style="background: none; border: 0; padding: 8px 4px; min-height: 44px; color: #1a65c4; font-size: 14px; font-weight: 500; display: flex; gap: 6px; align-items: center">{{r_openText}}<svg aria-hidden="true" width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" style="{{r_chevStyle}}"><path d="M2 4l4 4 4-4"></path></svg></button></sc-if>
+</div>
+<sc-if value="{{r_open}}" hint-placeholder-val="{{true}}"><div style="display: flex; flex-direction: column; gap: 18px; padding: 22px 24px 24px; border-top: 1px solid #e3e7eb">
+<div style="display: flex; flex-wrap: wrap; gap: 10px 24px; align-items: flex-start">
+<div style="flex: 0 0 170px; display: flex; flex-direction: column; gap: 3px"><strong style="font-size: 14px; font-weight: 500">Texto en el checkout</strong><span style="font-size: 12px; color: #55616d; line-height: 1.4; font-weight: 400">Así ve este envío tu comprador.</span></div>
+<div style="flex: 1 1 320px; min-width: 0; display: flex; flex-direction: column; gap: 10px"><div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 16px"><div style="display: flex; flex-direction: column; gap: 6px"><label for="k-r-nom">Nombre</label><input id="k-r-nom" type="text" value="Envío a domicilio"></div><div style="display: flex; flex-direction: column; gap: 6px"><label for="k-r-pla">Plazo de entrega</label><input id="k-r-pla" type="text" value="Llega en 1 a 3 días hábiles"></div></div><span style="font-size: 13px; color: #55616d; line-height: 1.45">PrestaShop muestra el nombre, el plazo y el precio al elegir el método de envío.</span></div>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 10px 24px; align-items: flex-start; border-top: 1px solid #e3e7eb; padding-top: 18px">
+<div style="flex: 0 0 170px; display: flex; flex-direction: column; gap: 3px"><strong style="font-size: 14px; font-weight: 500">Zonas</strong><span style="font-size: 12px; color: #55616d; line-height: 1.4; font-weight: 400">Dónde ofrecés este envío.</span></div>
+<div style="flex: 1 1 320px; min-width: 0; display: flex; flex-direction: column; gap: 10px"><div role="group" aria-label="Zonas del envío regular" style="display: flex; flex-wrap: wrap; gap: 8px"><button type="button" aria-pressed="{{r_z0On}}" onClick="{{r_z0Pick}}" style="{{r_z0Style}}"><sc-if value="{{r_z0}}" hint-placeholder-val="{{true}}"><svg aria-hidden="true" width="12" height="12" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M2.5 7.5l3 3 6-6.5"></path></svg></sc-if>CABA</button><button type="button" aria-pressed="{{r_z1On}}" onClick="{{r_z1Pick}}" style="{{r_z1Style}}"><sc-if value="{{r_z1}}" hint-placeholder-val="{{true}}"><svg aria-hidden="true" width="12" height="12" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M2.5 7.5l3 3 6-6.5"></path></svg></sc-if>Gran Buenos Aires</button><button type="button" aria-pressed="{{r_z2On}}" onClick="{{r_z2Pick}}" style="{{r_z2Style}}"><sc-if value="{{r_z2}}" hint-placeholder-val="{{true}}"><svg aria-hidden="true" width="12" height="12" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M2.5 7.5l3 3 6-6.5"></path></svg></sc-if>Resto del país</button></div><sc-if value="{{r_noZones}}" hint-placeholder-val="{{false}}"><span style="font-size: 13px; color: #6b4300; background: #fff1cc; border-radius: 4px; padding: 8px 10px">Sin zonas, este envío no aparece en el checkout.</span></sc-if><span style="font-size: 13px; color: #55616d; line-height: 1.45">Activamos este envío en las zonas de PrestaShop que marques, sin que tengas que ir a Transporte › Transportistas. <a href="#">Ver mis zonas</a></span></div>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 10px 24px; align-items: flex-start; border-top: 1px solid #e3e7eb; padding-top: 18px">
+<div style="flex: 0 0 170px; display: flex; flex-direction: column; gap: 3px"><strong style="font-size: 14px; font-weight: 500">Precio para el comprador</strong><span style="font-size: 12px; color: #55616d; line-height: 1.4; font-weight: 400">Moova te cobra siempre su tarifa.</span></div>
+<div style="flex: 1 1 320px; min-width: 0; display: flex; flex-direction: column; gap: 10px"><div role="group" aria-label="Precio del envío regular" style="display: flex; flex-wrap: wrap; gap: 8px"><button type="button" aria-pressed="{{r_moovaOn}}" onClick="{{r_moovaPick}}" style="{{r_moovaStyle}}">La tarifa de Moova</button><button type="button" aria-pressed="{{r_fixedOn}}" onClick="{{r_fixedPick}}" style="{{r_fixedStyle}}">Un precio fijo</button><button type="button" aria-pressed="{{r_rangeOn}}" onClick="{{r_rangePick}}" style="{{r_rangeStyle}}">La tarifa, con tope</button></div><span style="font-size: 13px; color: #55616d; line-height: 1.45">{{r_modeHelp}}</span><sc-if value="{{r_isFixed}}" hint-placeholder-val="{{false}}"><div style="display: flex; flex-direction: column; gap: 6px; max-width: 200px"><label for="k-r-fijo">Precio fijo ($)</label><input id="k-r-fijo" type="text" inputmode="numeric" value="2.900"></div></sc-if><sc-if value="{{r_isRange}}" hint-placeholder-val="{{false}}"><div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; max-width: 360px"><div style="display: flex; flex-direction: column; gap: 6px"><label for="k-r-min">Mínimo ($)</label><input id="k-r-min" type="text" inputmode="numeric" value="2.000"></div><div style="display: flex; flex-direction: column; gap: 6px"><label for="k-r-max">Máximo ($)</label><input id="k-r-max" type="text" inputmode="numeric" value="4.000"></div></div></sc-if></div>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 10px 24px; align-items: flex-start; border-top: 1px solid #e3e7eb; padding-top: 18px">
+<div style="flex: 0 0 170px; display: flex; flex-direction: column; gap: 3px"><strong style="font-size: 14px; font-weight: 500">Envío gratis</strong><span style="font-size: 12px; color: #55616d; line-height: 1.4; font-weight: 400">Cuando la compra supera un monto.</span></div>
+<div style="flex: 1 1 320px; min-width: 0; display: flex; flex-direction: column; gap: 10px"><div style="display: flex; flex-wrap: wrap; gap: 12px 16px; align-items: center; min-height: 40px"><button type="button" aria-pressed="{{r_freeOn}}" aria-label="Envío gratis en el envío regular" onClick="{{r_toggleFree}}" style="{{r_freeStyle}}"><span style="width: 20px; height: 20px; border-radius: 50%; background: #fff; display: block"></span></button><sc-if value="{{r_free}}" hint-placeholder-val="{{true}}"><div style="display: flex; gap: 8px; align-items: center; width: 200px"><label for="k-r-free" style="white-space: nowrap">Desde $</label><input id="k-r-free" type="text" inputmode="numeric" value="80.000"></div></sc-if><sc-if value="{{r_noFree}}" hint-placeholder-val="{{false}}"><span style="font-size: 13px; color: #55616d">Este envío siempre se cobra.</span></sc-if></div></div>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 10px 24px; align-items: flex-start; border-top: 1px solid #e3e7eb; padding-top: 18px">
+<div style="flex: 0 0 170px; display: flex; flex-direction: column; gap: 3px"><label for="k-r-emb" style="font-size: 14px; font-weight: 500; color: #212529">Extra por embalaje</label><span style="font-size: 12px; color: #55616d; line-height: 1.4; font-weight: 400">Se suma al precio de este envío.</span></div>
+<div style="flex: 1 1 320px; min-width: 0; display: flex; flex-direction: column; gap: 10px"><div style="display: flex; gap: 8px; align-items: center; width: 150px"><span style="font-size: 13px; font-weight: 500; color: #343a40">$</span><input id="k-r-emb" type="text" inputmode="numeric" value="0"></div></div>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: center; border-top: 1px solid #e3e7eb; padding-top: 16px; font-size: 13px; color: #55616d"><span>¿Se configura igual que otro envío?</span><button type="button" style="background: none; border: 0; padding: 0; color: #1a65c4; font-size: 13px; font-weight: 500">Copiar la configuración de Día siguiente</button></div>
+</div></sc-if>
+</section>
+<section aria-label="Envío: Día siguiente" style="{{n_cardStyle}}">
+<div style="display: flex; flex-wrap: wrap; gap: 12px 16px; align-items: center; padding: 16px 24px">
+<button type="button" aria-pressed="{{n_on}}" aria-label="Ofrecer envío al día siguiente" onClick="{{n_toggle}}" style="{{n_tgStyle}}"><span style="width: 20px; height: 20px; border-radius: 50%; background: #fff; display: block"></span></button>
+<div style="flex: 1 1 260px; min-width: 0; display: flex; flex-direction: column; gap: 8px">
+<h3 style="{{n_nameStyle}}">Día siguiente</h3>
+<sc-if value="{{n_showSum}}" hint-placeholder-val="{{false}}"><div style="display: flex; flex-wrap: wrap; gap: 6px"><span style="{{n_sumZonesStyle}}">{{n_sumZones}}</span><span style="font-size: 12px; font-weight: 500; padding: 4px 10px; border-radius: 12px; background: #eceff2; color: #3d4852; white-space: nowrap">{{n_sumPrice}}</span><sc-if value="{{n_free}}" hint-placeholder-val="{{false}}"><span style="font-size: 12px; font-weight: 500; padding: 4px 10px; border-radius: 12px; background: #eceff2; color: #3d4852; white-space: nowrap">Gratis desde $ 120.000</span></sc-if></div></sc-if>
+<sc-if value="{{n_isOff}}" hint-placeholder-val="{{false}}"><span style="font-size: 13px; color: #55616d">No lo ofrecés en el checkout. Activalo para configurarlo.</span></sc-if>
+</div>
+<sc-if value="{{n_isOn}}" hint-placeholder-val="{{true}}"><button type="button" aria-expanded="{{n_openStr}}" onClick="{{n_toggleOpen}}" style="background: none; border: 0; padding: 8px 4px; min-height: 44px; color: #1a65c4; font-size: 14px; font-weight: 500; display: flex; gap: 6px; align-items: center">{{n_openText}}<svg aria-hidden="true" width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" style="{{n_chevStyle}}"><path d="M2 4l4 4 4-4"></path></svg></button></sc-if>
+</div>
+<sc-if value="{{n_open}}" hint-placeholder-val="{{true}}"><div style="display: flex; flex-direction: column; gap: 18px; padding: 22px 24px 24px; border-top: 1px solid #e3e7eb">
+<div style="display: flex; flex-wrap: wrap; gap: 10px 24px; align-items: flex-start">
+<div style="flex: 0 0 170px; display: flex; flex-direction: column; gap: 3px"><strong style="font-size: 14px; font-weight: 500">Texto en el checkout</strong><span style="font-size: 12px; color: #55616d; line-height: 1.4; font-weight: 400">Así ve este envío tu comprador.</span></div>
+<div style="flex: 1 1 320px; min-width: 0; display: flex; flex-direction: column; gap: 10px"><div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 16px"><div style="display: flex; flex-direction: column; gap: 6px"><label for="k-n-nom">Nombre</label><input id="k-n-nom" type="text" value="Envío al día siguiente"></div><div style="display: flex; flex-direction: column; gap: 6px"><label for="k-n-pla">Plazo de entrega</label><input id="k-n-pla" type="text" value="Llega mañana"></div></div><span style="font-size: 13px; color: #55616d; line-height: 1.45">PrestaShop muestra el nombre, el plazo y el precio al elegir el método de envío.</span></div>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 10px 24px; align-items: flex-start; border-top: 1px solid #e3e7eb; padding-top: 18px">
+<div style="flex: 0 0 170px; display: flex; flex-direction: column; gap: 3px"><strong style="font-size: 14px; font-weight: 500">Zonas</strong><span style="font-size: 12px; color: #55616d; line-height: 1.4; font-weight: 400">Dónde ofrecés este envío.</span></div>
+<div style="flex: 1 1 320px; min-width: 0; display: flex; flex-direction: column; gap: 10px"><div role="group" aria-label="Zonas del envío al día siguiente" style="display: flex; flex-wrap: wrap; gap: 8px"><button type="button" aria-pressed="{{n_z0On}}" onClick="{{n_z0Pick}}" style="{{n_z0Style}}"><sc-if value="{{n_z0}}" hint-placeholder-val="{{true}}"><svg aria-hidden="true" width="12" height="12" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M2.5 7.5l3 3 6-6.5"></path></svg></sc-if>CABA</button><button type="button" aria-pressed="{{n_z1On}}" onClick="{{n_z1Pick}}" style="{{n_z1Style}}"><sc-if value="{{n_z1}}" hint-placeholder-val="{{true}}"><svg aria-hidden="true" width="12" height="12" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M2.5 7.5l3 3 6-6.5"></path></svg></sc-if>Gran Buenos Aires</button><button type="button" aria-pressed="{{n_z2On}}" onClick="{{n_z2Pick}}" style="{{n_z2Style}}"><sc-if value="{{n_z2}}" hint-placeholder-val="{{true}}"><svg aria-hidden="true" width="12" height="12" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M2.5 7.5l3 3 6-6.5"></path></svg></sc-if>Resto del país</button></div><sc-if value="{{n_noZones}}" hint-placeholder-val="{{false}}"><span style="font-size: 13px; color: #6b4300; background: #fff1cc; border-radius: 4px; padding: 8px 10px">Sin zonas, este envío no aparece en el checkout.</span></sc-if><span style="font-size: 13px; color: #55616d; line-height: 1.45">Activamos este envío en las zonas de PrestaShop que marques, sin que tengas que ir a Transporte › Transportistas. <a href="#">Ver mis zonas</a></span></div>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 10px 24px; align-items: flex-start; border-top: 1px solid #e3e7eb; padding-top: 18px">
+<div style="flex: 0 0 170px; display: flex; flex-direction: column; gap: 3px"><strong style="font-size: 14px; font-weight: 500">Precio para el comprador</strong><span style="font-size: 12px; color: #55616d; line-height: 1.4; font-weight: 400">Moova te cobra siempre su tarifa.</span></div>
+<div style="flex: 1 1 320px; min-width: 0; display: flex; flex-direction: column; gap: 10px"><div role="group" aria-label="Precio del envío al día siguiente" style="display: flex; flex-wrap: wrap; gap: 8px"><button type="button" aria-pressed="{{n_moovaOn}}" onClick="{{n_moovaPick}}" style="{{n_moovaStyle}}">La tarifa de Moova</button><button type="button" aria-pressed="{{n_fixedOn}}" onClick="{{n_fixedPick}}" style="{{n_fixedStyle}}">Un precio fijo</button><button type="button" aria-pressed="{{n_rangeOn}}" onClick="{{n_rangePick}}" style="{{n_rangeStyle}}">La tarifa, con tope</button></div><span style="font-size: 13px; color: #55616d; line-height: 1.45">{{n_modeHelp}}</span><sc-if value="{{n_isFixed}}" hint-placeholder-val="{{false}}"><div style="display: flex; flex-direction: column; gap: 6px; max-width: 200px"><label for="k-n-fijo">Precio fijo ($)</label><input id="k-n-fijo" type="text" inputmode="numeric" value="5.500"></div></sc-if><sc-if value="{{n_isRange}}" hint-placeholder-val="{{false}}"><div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; max-width: 360px"><div style="display: flex; flex-direction: column; gap: 6px"><label for="k-n-min">Mínimo ($)</label><input id="k-n-min" type="text" inputmode="numeric" value="3.000"></div><div style="display: flex; flex-direction: column; gap: 6px"><label for="k-n-max">Máximo ($)</label><input id="k-n-max" type="text" inputmode="numeric" value="5.000"></div></div></sc-if></div>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 10px 24px; align-items: flex-start; border-top: 1px solid #e3e7eb; padding-top: 18px">
+<div style="flex: 0 0 170px; display: flex; flex-direction: column; gap: 3px"><strong style="font-size: 14px; font-weight: 500">Envío gratis</strong><span style="font-size: 12px; color: #55616d; line-height: 1.4; font-weight: 400">Cuando la compra supera un monto.</span></div>
+<div style="flex: 1 1 320px; min-width: 0; display: flex; flex-direction: column; gap: 10px"><div style="display: flex; flex-wrap: wrap; gap: 12px 16px; align-items: center; min-height: 40px"><button type="button" aria-pressed="{{n_freeOn}}" aria-label="Envío gratis en el envío al día siguiente" onClick="{{n_toggleFree}}" style="{{n_freeStyle}}"><span style="width: 20px; height: 20px; border-radius: 50%; background: #fff; display: block"></span></button><sc-if value="{{n_free}}" hint-placeholder-val="{{true}}"><div style="display: flex; gap: 8px; align-items: center; width: 200px"><label for="k-n-free" style="white-space: nowrap">Desde $</label><input id="k-n-free" type="text" inputmode="numeric" value="120.000"></div></sc-if><sc-if value="{{n_noFree}}" hint-placeholder-val="{{false}}"><span style="font-size: 13px; color: #55616d">Este envío siempre se cobra.</span></sc-if></div></div>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 10px 24px; align-items: flex-start; border-top: 1px solid #e3e7eb; padding-top: 18px">
+<div style="flex: 0 0 170px; display: flex; flex-direction: column; gap: 3px"><label for="k-n-emb" style="font-size: 14px; font-weight: 500; color: #212529">Extra por embalaje</label><span style="font-size: 12px; color: #55616d; line-height: 1.4; font-weight: 400">Se suma al precio de este envío.</span></div>
+<div style="flex: 1 1 320px; min-width: 0; display: flex; flex-direction: column; gap: 10px"><div style="display: flex; gap: 8px; align-items: center; width: 150px"><span style="font-size: 13px; font-weight: 500; color: #343a40">$</span><input id="k-n-emb" type="text" inputmode="numeric" value="0"></div></div>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: center; border-top: 1px solid #e3e7eb; padding-top: 16px; font-size: 13px; color: #55616d"><span>¿Se configura igual que otro envío?</span><button type="button" style="background: none; border: 0; padding: 0; color: #1a65c4; font-size: 13px; font-weight: 500">Copiar la configuración de Regular</button></div>
+</div></sc-if>
+</section>
+<section style="background: #fff; border: 1px solid #dfe3e7; border-radius: 6px; padding: 24px; display: flex; flex-direction: column; gap: 18px; margin-top: 8px">
+<div style="display: flex; flex-direction: column; gap: 6px"><h2 style="margin: 0; font-size: 20px; font-weight: 500">Para todos los envíos</h2><p style="margin: 0; font-size: 14px; line-height: 1.5; color: #4a5560">Esto vale igual para los dos tipos.</p></div>
+<div style="display: flex; flex-wrap: wrap; gap: 16px; align-items: center; justify-content: space-between">
+<div style="display: flex; flex-direction: column; gap: 2px; flex: 1 1 260px"><strong style="font-weight: 500; font-size: 15px">Mostrar el logo de Moova junto al envío</strong><span style="font-size: 13px; color: #55616d">Ayuda a que el comprador reconozca quién le lleva el pedido.</span></div>
+<button type="button" aria-pressed="true" aria-label="Mostrar el logo de Moova junto al envío" style="width: 44px; height: 24px; border-radius: 12px; border: 0; padding: 2px; display: flex; justify-content: flex-end; background: #1a65c4; flex: none"><span style="width: 20px; height: 20px; border-radius: 50%; background: #fff; display: block"></span></button>
+</div>
+<details style="border-top: 1px solid #e3e7eb; padding-top: 18px"><summary>Autocompletar la dirección del comprador con Google Maps (opcional)</summary>
+<div style="display: flex; flex-direction: column; gap: 6px; max-width: 460px; padding-top: 14px"><label for="k-gkey">API key de Google Maps</label><input id="k-gkey" type="text" value=""><span style="font-size: 12px; color: #55616d">La clave es de tu cuenta de Google Cloud y necesita Places habilitado. <a href="#">Cómo conseguirla</a></span></div>
+</details>
+<details style="border-top: 1px solid #e3e7eb; padding-top: 18px"><summary>Qué campo de la dirección usamos para cada dato (avanzado)</summary>
+<div style="display: flex; flex-direction: column; gap: 14px; padding-top: 14px"><span style="font-size: 13px; color: #55616d; line-height: 1.45">Cambialo solo si tu tienda guarda la dirección del comprador en campos distintos a los que trae PrestaShop.</span>
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px 16px"><div style="display: flex; flex-direction: column; gap: 6px"><label for="k-map0">Calle y número</label><select id="k-map0"><option>address1</option><option>address2</option><option>other</option><option>city</option><option>id_state</option><option>postcode</option><option>No enviar</option></select></div><div style="display: flex; flex-direction: column; gap: 6px"><label for="k-map1">Piso y departamento</label><select id="k-map1"><option>address2</option><option>address1</option><option>other</option><option>city</option><option>id_state</option><option>postcode</option><option>No enviar</option></select></div><div style="display: flex; flex-direction: column; gap: 6px"><label for="k-map2">Indicaciones</label><select id="k-map2"><option>other</option><option>address1</option><option>address2</option><option>city</option><option>id_state</option><option>postcode</option><option>No enviar</option></select></div><div style="display: flex; flex-direction: column; gap: 6px"><label for="k-map3">Ciudad</label><select id="k-map3"><option>city</option><option>address1</option><option>address2</option><option>other</option><option>id_state</option><option>postcode</option><option>No enviar</option></select></div><div style="display: flex; flex-direction: column; gap: 6px"><label for="k-map4">Provincia</label><select id="k-map4"><option>id_state</option><option>address1</option><option>address2</option><option>other</option><option>city</option><option>postcode</option><option>No enviar</option></select></div><div style="display: flex; flex-direction: column; gap: 6px"><label for="k-map5">Código postal</label><select id="k-map5"><option>postcode</option><option>address1</option><option>address2</option><option>other</option><option>city</option><option>id_state</option><option>No enviar</option></select></div></div></div>
+</details>
+</section>
+</div>
+<aside aria-label="Vista previa del checkout" style="flex: 1 1 300px; min-width: 0; background: #fff; border: 1px solid #dfe3e7; border-radius: 6px; padding: 20px; display: flex; flex-direction: column; gap: 14px; position: sticky; top: 16px">
+<div style="display: flex; flex-direction: column; gap: 2px"><span style="font-size: 11px; letter-spacing: .08em; text-transform: uppercase; font-weight: 700; color: #3d4852">Vista previa</span><h3 style="margin: 0; font-size: 16px; font-weight: 500">Así lo ve tu comprador</h3></div>
+<div style="display: flex; flex-direction: column; gap: 8px"><span style="font-size: 13px; font-weight: 500; color: #343a40">Si compra desde</span>
+<div role="group" aria-label="Zona del comprador" style="display: flex; flex-wrap: wrap; gap: 6px"><button type="button" aria-pressed="{{pz0On}}" onClick="{{pz0Pick}}" style="{{pz0Style}}">CABA</button><button type="button" aria-pressed="{{pz1On}}" onClick="{{pz1Pick}}" style="{{pz1Style}}">Gran Buenos Aires</button><button type="button" aria-pressed="{{pz2On}}" onClick="{{pz2Pick}}" style="{{pz2Style}}">Resto del país</button></div></div>
+<div style="border: 1px solid #e3e7eb; border-radius: 4px; display: flex; flex-direction: column">
+<span style="font-size: 14px; font-weight: 500; padding: 12px 14px; background: #f5f6f8">Método de envío</span>
+<sc-if value="{{r_show}}" hint-placeholder-val="{{true}}"><div style="display: flex; gap: 10px; align-items: flex-start; padding: 12px 14px; border-top: 1px solid #e3e7eb"><span aria-hidden="true" style="{{r_radio}}"></span><div style="display: flex; flex-direction: column; gap: 6px; flex: 1; min-width: 0"><span style="font-size: 14px; font-weight: 500">Envío a domicilio</span><span style="font-size: 13px; color: #55616d">Llega en 1 a 3 días hábiles</span><span style="background: #2f7fe0; border-radius: 3px; padding: 4px 6px; align-self: flex-start; display: flex"><img src="/_blob/55729fd6217bbcda47c6ee34591c7864" alt="Moova" style="height: 8px; display: block"></span></div><strong style="font-size: 14px; font-weight: 500; white-space: nowrap">{{r_price}}</strong></div></sc-if>
+<sc-if value="{{n_show}}" hint-placeholder-val="{{true}}"><div style="display: flex; gap: 10px; align-items: flex-start; padding: 12px 14px; border-top: 1px solid #e3e7eb"><span aria-hidden="true" style="{{n_radio}}"></span><div style="display: flex; flex-direction: column; gap: 6px; flex: 1; min-width: 0"><span style="font-size: 14px; font-weight: 500">Envío al día siguiente</span><span style="font-size: 13px; color: #55616d">Llega mañana</span><span style="background: #2f7fe0; border-radius: 3px; padding: 4px 6px; align-self: flex-start; display: flex"><img src="/_blob/55729fd6217bbcda47c6ee34591c7864" alt="Moova" style="height: 8px; display: block"></span></div><strong style="font-size: 14px; font-weight: 500; white-space: nowrap">{{n_price}}</strong></div></sc-if>
+<sc-if value="{{none}}" hint-placeholder-val="{{false}}"><span style="font-size: 13px; line-height: 1.45; color: #4a5560; padding: 12px 14px; border-top: 1px solid #e3e7eb">Acá no ofrecés ningún envío de Moova. El comprador solo ve tus otros transportistas.</span></sc-if>
+</div>
+<sc-if value="{{r_showFree}}" hint-placeholder-val="{{false}}"><span style="font-size: 13px; color: #1b5e20; background: #e3f3e6; border-radius: 4px; padding: 8px 10px">Regular: gratis en compras desde $ 80.000.</span></sc-if>
+<sc-if value="{{n_showFree}}" hint-placeholder-val="{{false}}"><span style="font-size: 13px; color: #1b5e20; background: #e3f3e6; border-radius: 4px; padding: 8px 10px">Día siguiente: gratis en compras desde $ 120.000.</span></sc-if>
+<span style="font-size: 12px; color: #55616d; line-height: 1.45; border-top: 1px solid #e3e7eb; padding-top: 12px">Precios de ejemplo para un pedido de 2 kg que sale de Villa Crespo.</span>
+</aside>
+</div>
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px">
+<a href="Origen.dc.html" style="background: #fff; border: 1px solid #7f8b97; color: #343a40; padding: 10px 20px; border-radius: 22px; font-size: 14px; text-decoration: none">← Volver</a>
+<div style="display: flex; flex-wrap: wrap; gap: 12px; align-items: center">
+<button type="button" style="background: #fff; border: 1px solid #1a65c4; color: #114a8f; padding: 10px 22px; border-radius: 22px; font-size: 14px; font-weight: 500">Guardar</button>
+<a href="Estados.dc.html" style="background: #2e7d32; color: #fff; padding: 11px 24px; border-radius: 22px; font-size: 14px; font-weight: 500; text-decoration: none">Continuar →</a>
+</div>
+</div>
+</div>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":1500}}'>
+class Component extends DCLogic {
+renderVals() {
+const s = this.state || {};
+const Z = ['CABA', 'Gran Buenos Aires', 'Resto del país'];
+const T = {
+r: { on: true, open: true, z: [true, true, false], mode: 'moova', free: true, tariff: [3450, 4200, 6800], fixed: 2900, min: 2000, max: 4000, extra: 0, prep: '1 día de preparación' },
+n: { on: true, open: false, z: [true, false, false], mode: 'fixed', free: false, tariff: [4900, 5600, 9200], fixed: 5500, min: 3000, max: 5000, extra: 0, prep: 'Sin días de preparación' },
+};
+const money = (n) => '$ ' + String(n).replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+const tg = (on) => 'width:44px;height:24px;border-radius:12px;border:0;padding:2px;display:flex;flex:none;justify-content:' + (on ? 'flex-end;background:#1a65c4' : 'flex-start;background:#7f8b97');
+const pill = (on, base) => base + (on ? 'background:#eef5fd;border:2px solid #2f7fe0;color:#114a8f;font-weight:500' : 'background:#fff;border:1px solid #7f8b97;color:#343a40;margin:1px');
+const zoneBase = 'display:flex;align-items:center;gap:6px;min-height:36px;padding:0 14px;border-radius:19px;font-size:14px;';
+const modeBase = 'min-height:40px;padding:0 12px;border-radius:6px;font-size:14px;';
+const prevBase = 'min-height:32px;padding:0 10px;border-radius:16px;font-size:13px;';
+const chip = 'font-size:12px;font-weight:500;padding:4px 10px;border-radius:12px;white-space:nowrap;';
+const help = {
+moova: 'El comprador paga lo mismo que te cobra Moova, según peso, medidas y distancia.',
+fixed: 'El comprador paga siempre lo mismo en este envío, vaya donde vaya.',
+range: 'El comprador paga la tarifa de Moova, pero nunca menos del mínimo ni más del máximo.',
+};
+const pz = s.pz === undefined ? 0 : s.pz;
+const out = {};
+let first = true;
+Object.keys(T).forEach((k) => {
+const d = T[k];
+const st = Object.assign({ on: d.on, open: d.open, z: d.z, mode: d.mode, free: d.free }, s[k] || {});
+const set = (patch) => this.setState({ [k]: Object.assign({}, st, patch) });
+const names = Z.filter((z, i) => st.z[i]);
+const base = st.mode === 'fixed' ? d.fixed : st.mode === 'range' ? Math.min(Math.max(d.tariff[pz], d.min), d.max) : d.tariff[pz];
+const show = st.on && st.z[pz];
+out[k + '_on'] = String(st.on);
+out[k + '_isOn'] = st.on;
+out[k + '_isOff'] = !st.on;
+out[k + '_tgStyle'] = tg(st.on);
+out[k + '_toggle'] = () => set({ on: !st.on, open: !st.on });
+out[k + '_open'] = st.on && st.open;
+out[k + '_openStr'] = String(st.on && st.open);
+out[k + '_openText'] = st.open ? 'Cerrar' : 'Editar';
+out[k + '_chevStyle'] = st.open ? 'transform:rotate(180deg)' : '';
+out[k + '_toggleOpen'] = () => set({ open: !st.open });
+out[k + '_showSum'] = st.on && !st.open;
+out[k + '_cardStyle'] = 'border-radius:6px;display:flex;flex-direction:column;' + (st.on ? (st.open ? 'background:#fff;border:1px solid #2f7fe0' : 'background:#fff;border:1px solid #dfe3e7') : 'background:#f7f8f9;border:1px solid #dfe3e7');
+out[k + '_nameStyle'] = 'margin:0;font-size:17px;font-weight:500;color:' + (st.on ? '#212529' : '#55616d');
+out[k + '_noZones'] = names.length === 0;
+out[k + '_sumZones'] = names.length === 0 ? 'Sin zonas' : names.length === Z.length ? 'Todas tus zonas' : names.join(' y ');
+out[k + '_sumZonesStyle'] = chip + (names.length === 0 ? 'background:#fff1cc;color:#6b4300' : 'background:#eceff2;color:#3d4852');
+out[k + '_sumPrice'] = st.mode === 'fixed' ? 'Precio fijo ' + money(d.fixed) : st.mode === 'range' ? 'Tarifa entre ' + money(d.min) + ' y ' + money(d.max) : 'Tarifa de Moova';
+out[k + '_sumPrep'] = d.prep;
+Z.forEach((z, i) => {
+out[k + '_z' + i] = st.z[i];
+out[k + '_z' + i + 'On'] = String(st.z[i]);
+out[k + '_z' + i + 'Style'] = pill(st.z[i], zoneBase);
+out[k + '_z' + i + 'Pick'] = () => set({ z: st.z.map((v, j) => (j === i ? !v : v)) });
+});
+['moova', 'fixed', 'range'].forEach((m) => {
+out[k + '_' + m + 'On'] = String(st.mode === m);
+out[k + '_' + m + 'Style'] = pill(st.mode === m, modeBase);
+out[k + '_' + m + 'Pick'] = () => set({ mode: m });
+});
+out[k + '_modeHelp'] = help[st.mode];
+out[k + '_isFixed'] = st.mode === 'fixed';
+out[k + '_isRange'] = st.mode === 'range';
+out[k + '_free'] = st.free;
+out[k + '_noFree'] = !st.free;
+out[k + '_freeOn'] = String(st.free);
+out[k + '_freeStyle'] = tg(st.free);
+out[k + '_toggleFree'] = () => set({ free: !st.free });
+out[k + '_show'] = show;
+out[k + '_price'] = money(base + d.extra);
+out[k + '_showFree'] = show && st.free;
+out[k + '_radio'] = 'width:16px;height:16px;border-radius:50%;box-sizing:border-box;flex:none;margin-top:2px;' + (show && first ? 'border:5px solid #1a65c4' : 'border:1px solid #7f8b97');
+if (show) first = false;
+});
+Z.forEach((z, i) => {
+out['pz' + i + 'On'] = String(pz === i);
+out['pz' + i + 'Style'] = pill(pz === i, prevBase);
+out['pz' + i + 'Pick'] = () => this.setState({ pz: i });
+});
+out.none = first;
+return out;
+}
+}
+</script>
+</body>
+</html>

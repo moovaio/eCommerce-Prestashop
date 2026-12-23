@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Aviso al continuar con cambios sin guardar</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;font-family:Roboto,"Helvetica Neue",Arial,sans-serif;color:#212529;background:#eff1f2}
+a{color:#1a65c4;text-decoration:none}a:hover{color:#0f4a94;text-decoration:underline}
+.ps a:hover{color:#25b9d7;text-decoration:none}
+button,input,select{font-family:inherit}button{cursor:pointer}
+label{font-size:13px;font-weight:500;color:#343a40}
+input[type=text],input[type=email],input[type=tel]{border:1px solid #7f8b97;border-radius:4px;padding:10px 12px;font-size:14px;color:#212529;background:#fff;box-sizing:border-box;width:100%}
+</style>
+</helmet>
+<div style="display: flex; flex-wrap: wrap; align-items: stretch; min-height: 100vh; position: relative">
+<nav class="ps" aria-label="Menú de PrestaShop" style="flex: 1 1 190px; background: #363a41; padding: 12px 0; font-size: 14px; display: flex; flex-direction: column">
+<span style="padding: 6px 14px 14px; color: #fff; font-weight: 500">Lumen Hogar</span>
+<a href="#" style="padding: 8px 14px; color: #e4e6e8">Inicio</a>
+<span style="padding: 14px 14px 4px; font-size: 11px; letter-spacing: .08em; text-transform: uppercase; font-weight: 700; color: #b3b8bd">Vender</span>
+<a href="Pedidos.dc.html" style="padding: 8px 14px; color: #e4e6e8">Pedidos</a>
+<a href="#" style="padding: 8px 14px; color: #e4e6e8">Catálogo</a>
+<a href="#" style="padding: 8px 14px; color: #e4e6e8">Clientes</a>
+<span style="padding: 14px 14px 4px; font-size: 11px; letter-spacing: .08em; text-transform: uppercase; font-weight: 700; color: #b3b8bd">Personalizar</span>
+<a href="#" style="padding: 8px 14px; color: #e4e6e8">Módulos</a>
+<a href="#" style="padding: 8px 14px; color: #e4e6e8">Transporte</a>
+<a href="Inicio.dc.html" style="padding: 8px 14px 8px 11px; color: #fff; background: #202226; border-left: 3px solid #25b9d7; font-weight: 500">Moova</a>
+<div style="background: #202226; display: flex; flex-direction: column; padding: 2px 0 8px; font-size: 13px">
+<a href="Inicio.dc.html" style="padding: 5px 14px 5px 26px; color: #bec0c2">Inicio</a>
+<a href="Main.dc.html" aria-current="page" style="padding: 5px 14px 5px 26px; color: #fff; font-weight: 500">Configuración</a>
+<a href="#" style="padding: 5px 14px 5px 26px; color: #bec0c2">Registros</a>
+</div>
+<span style="padding: 14px 14px 4px; font-size: 11px; letter-spacing: .08em; text-transform: uppercase; font-weight: 700; color: #b3b8bd">Configurar</span>
+<a href="#" style="padding: 8px 14px; color: #e4e6e8">Parámetros de la tienda</a>
+</nav>
+<main style="flex: 999 1 560px; min-width: 0; padding: 28px 32px 48px; box-sizing: border-box">
+<div style="max-width: 1040px; margin: 0 auto; display: flex; flex-direction: column; gap: 24px">
+<header style="display: flex; flex-wrap: wrap; align-items: center; gap: 14px">
+<span style="background: #2f7fe0; border-radius: 6px; padding: 11px 14px; display: flex"><img src="/_blob/55729fd6217bbcda47c6ee34591c7864" alt="Moova" style="height: 16px; display: block"></span>
+<div style="flex: 1 1 280px; display: flex; flex-direction: column; gap: 2px"><h1 style="margin: 0; font-size: 26px; font-weight: 400">Configurá Moova en tu tienda</h1><span style="font-size: 14px; color: #4a5560">Son 5 pasos. Guardá cada uno y avanzá o volvé cuando quieras.</span></div>
+<a href="Inicio.dc.html" style="font-size: 14px">Ver todos los pasos</a>
+<a href="#" style="font-size: 14px">Guía con capturas</a>
+</header>
+<ol style="list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px">
+<li style="display: flex; gap: 10px; align-items: center; border-top: 4px solid #2e7d32; padding-top: 12px"><span aria-hidden="true" style="width: 28px; height: 28px; border-radius: 50%; background: #2e7d32; color: #fff; display: flex; align-items: center; justify-content: center; flex: none"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M2.5 7.5l3 3 6-6.5"></path></svg></span><span style="display: flex; flex-direction: column; gap: 1px; min-width: 0"><a href="Main.dc.html" style="font-size: 15px; font-weight: 500; color: #1b5e20">Conectar</a><span style="font-size: 13px; color: #55616d">Producción · conectada</span></span></li>
+<li aria-current="step" style="display: flex; gap: 10px; align-items: center; border-top: 4px solid #2f7fe0; padding-top: 12px"><span aria-hidden="true" style="width: 28px; height: 28px; border-radius: 50%; background: #1a65c4; color: #fff; font-weight: 700; font-size: 14px; display: flex; align-items: center; justify-content: center; flex: none">2</span><span style="display: flex; flex-direction: column; gap: 1px; min-width: 0"><span style="font-size: 15px; font-weight: 500; color: #114a8f">Origen</span><span style="font-size: 13px; color: #55616d">De dónde salen los envíos</span></span></li>
+<li style="display: flex; gap: 10px; align-items: center; border-top: 4px solid #c9d0d7; padding-top: 12px"><span aria-hidden="true" style="width: 28px; height: 28px; border-radius: 50%; background: #e3e7eb; color: #3d4852; font-weight: 700; font-size: 14px; display: flex; align-items: center; justify-content: center; flex: none">3</span><span style="display: flex; flex-direction: column; gap: 1px; min-width: 0"><span style="font-size: 15px; font-weight: 500; color: #55616d">Checkout</span><span style="font-size: 13px; color: #55616d">Qué ve tu comprador</span></span></li>
+<li style="display: flex; gap: 10px; align-items: center; border-top: 4px solid #c9d0d7; padding-top: 12px"><span aria-hidden="true" style="width: 28px; height: 28px; border-radius: 50%; background: #e3e7eb; color: #3d4852; font-weight: 700; font-size: 14px; display: flex; align-items: center; justify-content: center; flex: none">4</span><span style="display: flex; flex-direction: column; gap: 1px; min-width: 0"><span style="font-size: 15px; font-weight: 500; color: #55616d">Estados</span><span style="font-size: 13px; color: #55616d">Pedido y envío al día</span></span></li>
+<li style="display: flex; gap: 10px; align-items: center; border-top: 4px solid #c9d0d7; padding-top: 12px"><span aria-hidden="true" style="width: 28px; height: 28px; border-radius: 50%; background: #e3e7eb; color: #3d4852; font-weight: 700; font-size: 14px; display: flex; align-items: center; justify-content: center; flex: none">5</span><span style="display: flex; flex-direction: column; gap: 1px; min-width: 0"><span style="font-size: 15px; font-weight: 500; color: #55616d">Probar</span><span style="font-size: 13px; color: #55616d">Una cotización de prueba</span></span></li>
+</ol>
+<section style="background: #fff; border: 1px solid #dfe3e7; border-radius: 6px; padding: 28px; display: flex; flex-direction: column; gap: 20px">
+<div style="display: flex; flex-direction: column; gap: 6px"><h2 style="margin: 0; font-size: 20px; font-weight: 500">¿De dónde salen tus envíos?</h2><p style="margin: 0; font-size: 14px; line-height: 1.5; color: #4a5560">Es la dirección donde Moova pasa a retirar los pedidos. También la usamos para calcular el precio en el checkout.</p></div>
+<div style="display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between; background: #eef5fd; border: 1px solid #bcd6f5; border-radius: 6px; padding: 12px 16px">
+<span style="font-size: 14px; color: #114a8f; flex: 1 1 320px">La dirección de tu tienda en PrestaShop es <strong style="font-weight: 500">Lavalleja 297, CABA</strong>. ¿Los envíos salen de ahí?</span>
+<button type="button" style="background: #fff; border: 1px solid #1a65c4; color: #114a8f; padding: 9px 18px; border-radius: 22px; font-size: 14px; font-weight: 500">Usar esta dirección</button>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 28px">
+<div style="flex: 999 1 380px; min-width: 0; display: flex; flex-direction: column; gap: 16px">
+<div style="display: flex; flex-direction: column; gap: 6px"><label for="o-dir">Calle y número</label><input id="o-dir" type="text" value="Lavalleja 297, Villa Crespo, Buenos Aires"><span style="font-size: 13px; display: flex; flex-wrap: wrap; gap: 6px 16px; align-items: center"><span style="color: #1b5e20; display: flex; gap: 6px; align-items: center"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 5"></path></svg>Dirección validada</span><a href="https://www.google.com/maps/search/?api=1&amp;query=Lavalleja+297%2C+Villa+Crespo%2C+Buenos+Aires" target="_blank" rel="noopener">Ver en Google Maps ↗</a></span><span style="font-size: 12px; color: #55616d">Empezá a escribir y elegí una opción de la lista. Si no la elegís de la lista, no podemos cotizar.</span></div>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px">
+<div style="display: flex; flex-direction: column; gap: 6px"><label for="o-piso">Piso (opcional)</label><input id="o-piso" type="text" value="2"></div>
+<div style="display: flex; flex-direction: column; gap: 6px"><label for="o-dto">Departamento (opcional)</label><input id="o-dto" type="text" value="A"></div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 6px"><label for="o-obs">Indicaciones para quien retira (opcional)</label><input id="o-obs" type="text" value="El timbre no anda, llamar al llegar"></div>
+</div>
+</div>
+</section>
+<section style="background: #fff; border: 1px solid #dfe3e7; border-radius: 6px; padding: 28px; display: flex; flex-direction: column; gap: 20px">
+<div style="display: flex; flex-direction: column; gap: 6px"><h2 style="margin: 0; font-size: 20px; font-weight: 500">¿A quién llamamos si hay un problema en el retiro?</h2><p style="margin: 0; font-size: 14px; line-height: 1.5; color: #4a5560">La persona que entrega los paquetes. Sus datos van en cada envío.</p></div>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px">
+<div style="display: flex; flex-direction: column; gap: 6px"><label for="o-nom">Nombre</label><input id="o-nom" type="text" value="Carla"></div>
+<div style="display: flex; flex-direction: column; gap: 6px"><label for="o-ape">Apellido</label><input id="o-ape" type="text" value="Benítez"></div>
+<div style="display: flex; flex-direction: column; gap: 6px"><label for="o-mail">Email</label><input id="o-mail" type="email" value="envios@lumenhogar.com.ar"></div>
+<div style="display: flex; flex-direction: column; gap: 6px"><label for="o-tel">Teléfono</label><input id="o-tel" type="tel" value="+54 11 5555 0134"><span style="font-size: 12px; color: #55616d">Con código de área.</span></div>
+</div>
+</section>
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px">
+<a href="Main.dc.html" style="background: #fff; border: 1px solid #7f8b97; color: #343a40; padding: 10px 20px; border-radius: 22px; font-size: 14px; text-decoration: none">← Volver</a>
+<div style="display: flex; flex-wrap: wrap; gap: 12px; align-items: center">
+<span style="display: flex; gap: 8px; align-items: center; font-size: 13px; color: #6b4300"><span aria-hidden="true" style="width: 8px; height: 8px; border-radius: 50%; background: #b26a00; display: block"></span>Tenés cambios sin guardar</span>
+<button type="button" style="background: #fff; border: 1px solid #1a65c4; color: #114a8f; padding: 10px 22px; border-radius: 22px; font-size: 14px; font-weight: 500">Guardar</button>
+<a href="Checkout.dc.html" style="background: #2e7d32; color: #fff; padding: 11px 24px; border-radius: 22px; font-size: 14px; font-weight: 500; text-decoration: none">Continuar →</a>
+</div>
+</div>
+</div>
+</main>
+<div style="position: absolute; inset: 0; background: rgba(29, 35, 39, 0.6); display: flex; justify-content: center; align-items: flex-start; padding: 300px 16px 0; box-sizing: border-box">
+<div role="dialog" aria-modal="true" aria-labelledby="sg-title" style="background: #fff; border-radius: 8px; padding: 28px; max-width: 560px; width: 100%; box-sizing: border-box; display: flex; flex-direction: column; gap: 12px; box-shadow: 0 12px 40px rgba(0, 0, 0, 0.3)">
+<h2 id="sg-title" style="margin: 0; font-size: 20px; font-weight: 500">¿Guardás los cambios antes de continuar?</h2>
+<p style="margin: 0; font-size: 14px; line-height: 1.5; color: #4a5560">Cambiaste datos del origen y todavía no los guardaste. Si continuás sin guardar, se pierden.</p>
+<div style="display: flex; flex-wrap: wrap; gap: 10px; justify-content: flex-end; align-items: center; padding-top: 8px">
+<a href="Origen.dc.html" style="font-size: 14px; padding: 10px 6px">Seguir editando</a>
+<a href="Checkout.dc.html" style="background: #fff; border: 1px solid #7f8b97; color: #343a40; padding: 10px 20px; border-radius: 22px; font-size: 14px; text-decoration: none">Continuar sin guardar</a>
+<a href="Checkout.dc.html" style="background: #2e7d32; color: #fff; padding: 11px 24px; border-radius: 22px; font-size: 14px; font-weight: 500; text-decoration: none">Guardar y continuar</a>
+</div>
+</div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":1060}}'>
+class Component extends DCLogic {
+renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

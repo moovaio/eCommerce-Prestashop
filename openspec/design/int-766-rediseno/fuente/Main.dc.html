@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Asistente paso 1: conectar la cuenta de Moova</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;font-family:Roboto,"Helvetica Neue",Arial,sans-serif;color:#212529;background:#eff1f2}
+a{color:#1a65c4;text-decoration:none}a:hover{color:#0f4a94;text-decoration:underline}
+.ps a:hover{color:#25b9d7;text-decoration:none}
+button,input,select{font-family:inherit}button{cursor:pointer}
+label{font-size:13px;font-weight:500;color:#343a40}
+input[type=text],input[type=password]{border:1px solid #7f8b97;border-radius:4px;padding:10px 12px;font-size:14px;color:#212529;background:#fff;box-sizing:border-box;width:100%}
+summary{cursor:pointer;font-size:14px;font-weight:500;color:#1a65c4}
+</style>
+</helmet>
+<div style="display: flex; flex-wrap: wrap; align-items: stretch; min-height: 100vh">
+<nav class="ps" aria-label="Menú de PrestaShop" style="flex: 1 1 190px; background: #363a41; padding: 12px 0; font-size: 14px; display: flex; flex-direction: column">
+<span style="padding: 6px 14px 14px; color: #fff; font-weight: 500">Lumen Hogar</span>
+<a href="#" style="padding: 8px 14px; color: #e4e6e8">Inicio</a>
+<span style="padding: 14px 14px 4px; font-size: 11px; letter-spacing: .08em; text-transform: uppercase; font-weight: 700; color: #b3b8bd">Vender</span>
+<a href="Pedidos.dc.html" style="padding: 8px 14px; color: #e4e6e8">Pedidos</a>
+<a href="#" style="padding: 8px 14px; color: #e4e6e8">Catálogo</a>
+<a href="#" style="padding: 8px 14px; color: #e4e6e8">Clientes</a>
+<span style="padding: 14px 14px 4px; font-size: 11px; letter-spacing: .08em; text-transform: uppercase; font-weight: 700; color: #b3b8bd">Personalizar</span>
+<a href="#" style="padding: 8px 14px; color: #e4e6e8">Módulos</a>
+<a href="#" style="padding: 8px 14px; color: #e4e6e8">Transporte</a>
+<a href="Inicio.dc.html" style="padding: 8px 14px 8px 11px; color: #fff; background: #202226; border-left: 3px solid #25b9d7; font-weight: 500">Moova</a>
+<div style="background: #202226; display: flex; flex-direction: column; padding: 2px 0 8px; font-size: 13px">
+<a href="Inicio.dc.html" style="padding: 5px 14px 5px 26px; color: #bec0c2">Inicio</a>
+<a href="Main.dc.html" aria-current="page" style="padding: 5px 14px 5px 26px; color: #fff; font-weight: 500">Configuración</a>
+<a href="#" style="padding: 5px 14px 5px 26px; color: #bec0c2">Registros</a>
+</div>
+<span style="padding: 14px 14px 4px; font-size: 11px; letter-spacing: .08em; text-transform: uppercase; font-weight: 700; color: #b3b8bd">Configurar</span>
+<a href="#" style="padding: 8px 14px; color: #e4e6e8">Parámetros de la tienda</a>
+</nav>
+<main style="flex: 999 1 560px; min-width: 0; padding: 28px 32px 48px; box-sizing: border-box">
+<div style="max-width: 1040px; margin: 0 auto; display: flex; flex-direction: column; gap: 24px">
+<header style="display: flex; flex-wrap: wrap; align-items: center; gap: 14px">
+<span style="background: #2f7fe0; border-radius: 6px; padding: 11px 14px; display: flex"><img src="/_blob/55729fd6217bbcda47c6ee34591c7864" alt="Moova" style="height: 16px; display: block"></span>
+<div style="flex: 1 1 280px; display: flex; flex-direction: column; gap: 2px"><h1 style="margin: 0; font-size: 26px; font-weight: 400">Configurá Moova en tu tienda</h1><span style="font-size: 14px; color: #4a5560">Son 5 pasos. Guardá cada uno y avanzá o volvé cuando quieras.</span></div>
+<a href="Inicio.dc.html" style="font-size: 14px">Ver todos los pasos</a>
+<a href="#" style="font-size: 14px">Guía con capturas</a>
+</header>
+<ol style="list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px">
+<li aria-current="step" style="display: flex; gap: 10px; align-items: center; border-top: 4px solid #2f7fe0; padding-top: 12px"><span aria-hidden="true" style="width: 28px; height: 28px; border-radius: 50%; background: #1a65c4; color: #fff; font-weight: 700; font-size: 14px; display: flex; align-items: center; justify-content: center; flex: none">1</span><span style="display: flex; flex-direction: column; gap: 1px; min-width: 0"><span style="font-size: 15px; font-weight: 500; color: #114a8f">Conectar</span><span style="font-size: 13px; color: #55616d">Tu cuenta de Moova</span></span></li>
+<li style="display: flex; gap: 10px; align-items: center; border-top: 4px solid #c9d0d7; padding-top: 12px"><span aria-hidden="true" style="width: 28px; height: 28px; border-radius: 50%; background: #e3e7eb; color: #3d4852; font-weight: 700; font-size: 14px; display: flex; align-items: center; justify-content: center; flex: none">2</span><span style="display: flex; flex-direction: column; gap: 1px; min-width: 0"><span style="font-size: 15px; font-weight: 500; color: #55616d">Origen</span><span style="font-size: 13px; color: #55616d">De dónde salen los envíos</span></span></li>
+<li style="display: flex; gap: 10px; align-items: center; border-top: 4px solid #c9d0d7; padding-top: 12px"><span aria-hidden="true" style="width: 28px; height: 28px; border-radius: 50%; background: #e3e7eb; color: #3d4852; font-weight: 700; font-size: 14px; display: flex; align-items: center; justify-content: center; flex: none">3</span><span style="display: flex; flex-direction: column; gap: 1px; min-width: 0"><span style="font-size: 15px; font-weight: 500; color: #55616d">Checkout</span><span style="font-size: 13px; color: #55616d">Qué ve tu comprador</span></span></li>
+<li style="display: flex; gap: 10px; align-items: center; border-top: 4px solid #c9d0d7; padding-top: 12px"><span aria-hidden="true" style="width: 28px; height: 28px; border-radius: 50%; background: #e3e7eb; color: #3d4852; font-weight: 700; font-size: 14px; display: flex; align-items: center; justify-content: center; flex: none">4</span><span style="display: flex; flex-direction: column; gap: 1px; min-width: 0"><span style="font-size: 15px; font-weight: 500; color: #55616d">Estados</span><span style="font-size: 13px; color: #55616d">Pedido y envío al día</span></span></li>
+<li style="display: flex; gap: 10px; align-items: center; border-top: 4px solid #c9d0d7; padding-top: 12px"><span aria-hidden="true" style="width: 28px; height: 28px; border-radius: 50%; background: #e3e7eb; color: #3d4852; font-weight: 700; font-size: 14px; display: flex; align-items: center; justify-content: center; flex: none">5</span><span style="display: flex; flex-direction: column; gap: 1px; min-width: 0"><span style="font-size: 15px; font-weight: 500; color: #55616d">Probar</span><span style="font-size: 13px; color: #55616d">Una cotización de prueba</span></span></li>
+</ol>
+<section style="background: #fff; border: 1px solid #dfe3e7; border-radius: 6px; padding: 28px; display: flex; flex-wrap: wrap; gap: 32px">
+<div style="flex: 999 1 420px; min-width: 0; display: flex; flex-direction: column; gap: 20px">
+<div style="display: flex; flex-direction: column; gap: 6px"><h2 style="margin: 0; font-size: 20px; font-weight: 500">Conectá tu cuenta de Moova</h2><p style="margin: 0; font-size: 14px; line-height: 1.5; color: #4a5560">Pegá las dos credenciales de esta tienda. Con eso el módulo cotiza en el checkout, crea los envíos y recibe los cambios de estado.</p></div>
+<div style="display: flex; flex-direction: column; gap: 8px">
+<span id="env-l" style="font-size: 13px; font-weight: 500; color: #343a40">¿Dónde querés trabajar?</span>
+<div role="group" aria-labelledby="env-l" style="display: flex; flex-wrap: wrap; gap: 10px">
+<button type="button" aria-pressed="{{prodOn}}" onClick="{{pickProd}}" style="{{prodStyle}}"><strong style="font-weight: 500; font-size: 15px">Producción</strong><span style="font-size: 13px; color: #4a5560">Envíos reales: se retiran y se cobran.</span></button>
+<button type="button" aria-pressed="{{testOn}}" onClick="{{pickTest}}" style="{{testStyle}}"><strong style="font-weight: 500; font-size: 15px">Prueba</strong><span style="font-size: 13px; color: #4a5560">Para probar el checkout sin envíos reales.</span></button>
+</div>
+<span style="font-size: 12px; color: #55616d">Cada entorno tiene sus propias credenciales. Guardamos las dos, así cambiás de uno a otro sin volver a pegarlas.</span>
+</div>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px">
+<div style="display: flex; flex-direction: column; gap: 6px"><label for="c-id">App ID de {{envName}}</label><input id="c-id" type="text" value="3f9a1c7e-52b0-4d1e-9c11-7ab2c40d81e5"></div>
+<div style="display: flex; flex-direction: column; gap: 6px"><label for="c-key">Secret key de {{envName}}</label><div style="display: flex; gap: 8px; align-items: center"><input id="c-key" type="password" value="k3y-de-ejemplo-0000000000"><button type="button" style="background: none; border: 0; color: #1a65c4; font-size: 14px; font-weight: 500; padding: 10px 4px">Mostrar</button></div></div>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 14px; align-items: center">
+<button type="button" onClick="{{test}}" style="background: #fff; border: 1px solid #1a65c4; color: #114a8f; padding: 11px 22px; border-radius: 22px; font-size: 14px; font-weight: 500">Probar conexión</button>
+<sc-if value="{{isIdle}}" hint-placeholder-val="{{true}}"><span style="font-size: 13px; color: #55616d">Todavía no probaste estas credenciales.</span></sc-if>
+</div>
+<sc-if value="{{isOk}}" hint-placeholder-val="{{false}}">
+<div role="status" style="display: flex; gap: 12px; align-items: flex-start; background: #e3f3e6; border: 1px solid #a9d3b0; border-radius: 6px; padding: 14px 16px; color: #1b5e20">
+<svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" style="flex: none; margin-top: 1px"><circle cx="10" cy="10" r="8"></circle><path d="M6.5 10.5l2.4 2.4 4.6-5"></path></svg>
+<div style="display: flex; flex-direction: column; gap: 3px; font-size: 14px; line-height: 1.45"><strong style="font-weight: 500; font-size: 15px">Conexión correcta</strong><span>Cuenta: Lumen Hogar SRL · Entorno: {{envName}}</span><span>Avisos de estado activados: Moova ya puede actualizar tus pedidos.</span></div>
+</div>
+</sc-if>
+<sc-if value="{{isErr}}" hint-placeholder-val="{{false}}">
+<div role="alert" style="display: flex; gap: 12px; align-items: flex-start; background: #fdecea; border: 1px solid #f1b5b0; border-radius: 6px; padding: 14px 16px; color: #8c1d18">
+<svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" style="flex: none; margin-top: 1px"><circle cx="10" cy="10" r="8"></circle><path d="M10 6v5M10 14v.5"></path></svg>
+<div style="display: flex; flex-direction: column; gap: 3px; font-size: 14px; line-height: 1.45"><strong style="font-weight: 500; font-size: 15px">No pudimos conectar</strong><span>Moova no reconoce estas credenciales en {{envName}}. Fijate que no sean las del otro entorno y que estén completas, sin espacios.</span></div>
+</div>
+</sc-if>
+</div>
+<aside style="flex: 1 1 280px; min-width: 0; background: #f5f6f8; border-radius: 6px; padding: 20px; display: flex; flex-direction: column; gap: 14px; align-self: flex-start">
+<h3 style="margin: 0; font-size: 15px; font-weight: 500">¿Dónde están las credenciales?</h3>
+<ol style="margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.5; color: #343a40; display: flex; flex-direction: column; gap: 6px"><li>Entrá a tu panel de Moova y abrí Integraciones.</li><li>Elegí PrestaShop y dale un nombre a esta tienda.</li><li>Copiá el App ID y la Secret key y pegalos acá.</li></ol>
+<div aria-hidden="true" style="background: #fff; border: 1px solid #dfe3e7; border-radius: 4px; padding: 10px 12px; font-size: 13px; display: flex; flex-direction: column; gap: 8px"><div style="display: flex; justify-content: space-between; gap: 8px"><span><span style="font-size: 11px; color: #55616d">App ID</span><br>3f9a1c7e-52b0…</span><span style="color: #1a65c4; font-weight: 500">Copiar</span></div><div style="display: flex; justify-content: space-between; gap: 8px; border-top: 1px solid #e3e7eb; padding-top: 8px"><span><span style="font-size: 11px; color: #55616d">Secret key</span><br>••••••••••••</span><span style="color: #1a65c4; font-weight: 500">Copiar</span></div></div>
+<a href="#" style="font-size: 14px; font-weight: 500">Abrir Integraciones en Moova</a>
+<span style="font-size: 13px; color: #55616d; border-top: 1px solid #dfe3e7; padding-top: 12px">¿Todavía no tenés cuenta? <a href="#">Crear una cuenta</a></span>
+</aside>
+</section>
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px">
+<a href="Inicio.dc.html" style="background: #fff; border: 1px solid #7f8b97; color: #343a40; padding: 10px 20px; border-radius: 22px; font-size: 14px; text-decoration: none">← Volver al inicio</a>
+<div style="display: flex; flex-wrap: wrap; gap: 12px; align-items: center">
+<sc-if value="{{notOk}}" hint-placeholder-val="{{true}}"><span style="font-size: 13px; color: #55616d">Probá la conexión para guardar o continuar.</span><button type="button" disabled="true" style="background: #e3e7eb; border: 0; color: #55616d; padding: 11px 24px; border-radius: 22px; font-size: 14px; font-weight: 500; cursor: not-allowed">Guardar</button><button type="button" disabled="true" style="background: #e3e7eb; border: 0; color: #55616d; padding: 11px 24px; border-radius: 22px; font-size: 14px; font-weight: 500; cursor: not-allowed">Continuar →</button></sc-if>
+<sc-if value="{{isOk}}" hint-placeholder-val="{{false}}"><button type="button" style="background: #fff; border: 1px solid #1a65c4; color: #114a8f; padding: 10px 22px; border-radius: 22px; font-size: 14px; font-weight: 500">Guardar</button><a href="Origen.dc.html" style="background: #2e7d32; color: #fff; padding: 11px 24px; border-radius: 22px; font-size: 14px; font-weight: 500; text-decoration: none">Continuar →</a></sc-if>
+</div>
+</div>
+</div>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"conexion":{"editor":"enum","options":["Sin probar","Correcta","Con error"],"default":"Sin probar"},"$preview":{"width":1280,"height":860}}'>
+class Component extends DCLogic {
+renderVals() {
+const s = this.state || {};
+const fromProp = { 'Correcta': 'ok', 'Con error': 'err' }[this.props.conexion] || 'idle';
+const conn = s.conn || fromProp;
+const env = s.env || 'prod';
+const seg = (on) => 'flex:1 1 200px;text-align:left;display:flex;flex-direction:column;gap:3px;padding:12px 14px;border-radius:6px;background:' + (on ? '#eef5fd;border:2px solid #2f7fe0;color:#114a8f' : '#fff;border:1px solid #7f8b97;color:#212529;margin:1px');
+return {
+envName: env === 'prod' ? 'Producción' : 'Prueba',
+prodOn: env === 'prod' ? 'true' : 'false', testOn: env === 'test' ? 'true' : 'false',
+prodStyle: seg(env === 'prod'), testStyle: seg(env === 'test'),
+pickProd: () => this.setState({ env: 'prod', conn: 'idle' }),
+pickTest: () => this.setState({ env: 'test', conn: 'idle' }),
+test: () => this.setState({ conn: 'ok' }),
+isIdle: conn === 'idle', isOk: conn === 'ok', isErr: conn === 'err', notOk: conn !== 'ok',
+};
+}
+}
+</script>
+</body>
+</html>

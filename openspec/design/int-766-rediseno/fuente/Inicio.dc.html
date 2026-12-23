@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Inicio del módulo de Moova: pasos para integrarte</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;font-family:Roboto,"Helvetica Neue",Arial,sans-serif;color:#212529;background:#eff1f2}
+a{color:#1a65c4;text-decoration:none}a:hover{color:#0f4a94;text-decoration:underline}
+.ps a:hover{color:#25b9d7;text-decoration:none}
+button{font-family:inherit;cursor:pointer}
+</style>
+</helmet>
+<div style="display: flex; flex-wrap: wrap; align-items: stretch; min-height: 100vh">
+<nav class="ps" aria-label="Menú de PrestaShop" style="flex: 1 1 190px; background: #363a41; padding: 12px 0; font-size: 14px; display: flex; flex-direction: column">
+<span style="padding: 6px 14px 14px; color: #fff; font-weight: 500">Lumen Hogar</span>
+<a href="#" style="padding: 8px 14px; color: #e4e6e8">Inicio</a>
+<span style="padding: 14px 14px 4px; font-size: 11px; letter-spacing: .08em; text-transform: uppercase; font-weight: 700; color: #b3b8bd">Vender</span>
+<a href="Pedidos.dc.html" style="padding: 8px 14px; color: #e4e6e8">Pedidos</a>
+<a href="#" style="padding: 8px 14px; color: #e4e6e8">Catálogo</a>
+<a href="#" style="padding: 8px 14px; color: #e4e6e8">Clientes</a>
+<span style="padding: 14px 14px 4px; font-size: 11px; letter-spacing: .08em; text-transform: uppercase; font-weight: 700; color: #b3b8bd">Personalizar</span>
+<a href="#" style="padding: 8px 14px; color: #e4e6e8">Módulos</a>
+<a href="#" style="padding: 8px 14px; color: #e4e6e8">Transporte</a>
+<a href="Inicio.dc.html" style="padding: 8px 14px 8px 11px; color: #fff; background: #202226; border-left: 3px solid #25b9d7; font-weight: 500">Moova</a>
+<div style="background: #202226; display: flex; flex-direction: column; padding: 2px 0 8px; font-size: 13px">
+<a href="Inicio.dc.html" aria-current="page" style="padding: 5px 14px 5px 26px; color: #fff; font-weight: 500">Inicio</a>
+<a href="Main.dc.html" style="padding: 5px 14px 5px 26px; color: #bec0c2">Configuración</a>
+<a href="#" style="padding: 5px 14px 5px 26px; color: #bec0c2">Registros</a>
+</div>
+<span style="padding: 14px 14px 4px; font-size: 11px; letter-spacing: .08em; text-transform: uppercase; font-weight: 700; color: #b3b8bd">Configurar</span>
+<a href="#" style="padding: 8px 14px; color: #e4e6e8">Parámetros de la tienda</a>
+</nav>
+<main style="flex: 999 1 560px; min-width: 0; padding: 28px 32px 48px; box-sizing: border-box">
+<div style="max-width: 1040px; margin: 0 auto; display: flex; flex-direction: column; gap: 22px">
+<header style="display: flex; flex-wrap: wrap; align-items: center; gap: 14px">
+<span style="background: #2f7fe0; border-radius: 6px; padding: 11px 14px; display: flex"><img src="/_blob/55729fd6217bbcda47c6ee34591c7864" alt="Moova" style="height: 16px; display: block"></span>
+<div style="flex: 1 1 280px; display: flex; flex-direction: column; gap: 2px"><h1 style="margin: 0; font-size: 26px; font-weight: 400">Moova en tu tienda</h1><span style="font-size: 14px; color: #4a5560">Cuenta Lumen Hogar SRL · Producción</span></div>
+<sc-if value="{{wip}}" hint-placeholder-val="{{true}}"><span style="font-size: 12px; font-weight: 500; padding: 4px 12px; border-radius: 12px; white-space: nowrap; background: #fff1cc; color: #6b4300">Te faltan 3 pasos</span></sc-if>
+<sc-if value="{{done}}" hint-placeholder-val="{{false}}"><span style="font-size: 12px; font-weight: 500; padding: 4px 12px; border-radius: 12px; white-space: nowrap; background: #e3f3e6; color: #1b5e20">Funcionando</span></sc-if>
+</header>
+<div style="display: flex; flex-wrap: wrap; gap: 22px; align-items: flex-start">
+<section style="flex: 999 1 480px; min-width: 0; background: #fff; border: 1px solid #dfe3e7; border-radius: 6px; padding: 24px 28px 8px; display: flex; flex-direction: column">
+<sc-if value="{{wip}}" hint-placeholder-val="{{true}}"><div style="display: flex; flex-wrap: wrap; gap: 6px 16px; align-items: baseline; padding-bottom: 6px"><h2 style="margin: 0; font-size: 18px; font-weight: 500; flex: 1 1 200px">Pasos para integrarte</h2><span style="font-size: 13px; font-weight: 500; color: #4a5560">2 de 5 listos</span></div>
+<p style="margin: 0 0 14px; font-size: 14px; line-height: 1.5; color: #4a5560">Van en orden. Lo que ya completaste queda guardado y lo podés editar cuando quieras.</p>
+<ol style="list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column">
+<li style="display: flex; flex-wrap: wrap; gap: 10px 14px; align-items: center; padding: 16px 0; border-top: 1px solid #e3e7eb"><span aria-hidden="true" style="width: 28px; height: 28px; border-radius: 50%; display: flex; align-items: center; justify-content: center; flex: none; background: #2e7d32; color: #fff"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M2.5 7.5l3 3 6-6.5"></path></svg></span><div style="flex: 1 1 260px; min-width: 0; display: flex; flex-direction: column; gap: 2px"><strong style="font-weight: 500; font-size: 15px; color: #212529">Conectar tu cuenta de Moova</strong><span style="font-size: 13px; color: #4a5560; line-height: 1.45">Producción · conectada</span></div><a href="Main.dc.html" style="font-size: 14px; padding: 8px 4px">Editar</a></li>
+<li style="display: flex; flex-wrap: wrap; gap: 10px 14px; align-items: center; padding: 16px 0; border-top: 1px solid #e3e7eb"><span aria-hidden="true" style="width: 28px; height: 28px; border-radius: 50%; display: flex; align-items: center; justify-content: center; flex: none; background: #2e7d32; color: #fff"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M2.5 7.5l3 3 6-6.5"></path></svg></span><div style="flex: 1 1 260px; min-width: 0; display: flex; flex-direction: column; gap: 2px"><strong style="font-weight: 500; font-size: 15px; color: #212529">Cargar el origen de los envíos</strong><span style="font-size: 13px; color: #4a5560; line-height: 1.45">Lavalleja 297, piso 2 A, Villa Crespo</span></div><a href="Origen.dc.html" style="font-size: 14px; padding: 8px 4px">Editar</a></li>
+<li style="display: flex; flex-wrap: wrap; gap: 10px 14px; align-items: center; padding: 16px 0; border-top: 1px solid #e3e7eb"><span aria-hidden="true" style="width: 28px; height: 28px; border-radius: 50%; display: flex; align-items: center; justify-content: center; flex: none; background: #1a65c4; color: #fff; font-weight: 700; font-size: 14px">3</span><div style="flex: 1 1 260px; min-width: 0; display: flex; flex-direction: column; gap: 2px"><strong style="font-weight: 500; font-size: 15px; color: #114a8f">Elegir los envíos y sus precios</strong><span style="font-size: 13px; color: #4a5560; line-height: 1.45">Qué envíos ofrecés, en qué zonas y cuánto paga el comprador.</span></div><a href="Checkout.dc.html" style="background: #2e7d32; color: #fff; padding: 11px 24px; border-radius: 22px; font-size: 14px; font-weight: 500; text-decoration: none">Continuar →</a></li>
+<li style="display: flex; flex-wrap: wrap; gap: 10px 14px; align-items: center; padding: 16px 0; border-top: 1px solid #e3e7eb"><span aria-hidden="true" style="width: 28px; height: 28px; border-radius: 50%; display: flex; align-items: center; justify-content: center; flex: none; background: #e3e7eb; color: #3d4852; font-weight: 700; font-size: 14px">4</span><div style="flex: 1 1 260px; min-width: 0; display: flex; flex-direction: column; gap: 2px"><strong style="font-weight: 500; font-size: 15px; color: #55616d">Sincronizar los estados</strong><span style="font-size: 13px; color: #4a5560; line-height: 1.45">Cómo se actualizan el pedido y el envío entre tu tienda y Moova.</span></div><span style="font-size: 13px; color: #55616d">Después del paso 3</span></li>
+<li style="display: flex; flex-wrap: wrap; gap: 10px 14px; align-items: center; padding: 16px 0; border-top: 1px solid #e3e7eb"><span aria-hidden="true" style="width: 28px; height: 28px; border-radius: 50%; display: flex; align-items: center; justify-content: center; flex: none; background: #e3e7eb; color: #3d4852; font-weight: 700; font-size: 14px">5</span><div style="flex: 1 1 260px; min-width: 0; display: flex; flex-direction: column; gap: 2px"><strong style="font-weight: 500; font-size: 15px; color: #55616d">Probar una cotización</strong><span style="font-size: 13px; color: #4a5560; line-height: 1.45">Comprobás que el comprador ve el precio antes de salir a vender.</span></div><span style="font-size: 13px; color: #55616d">Después del paso 4</span></li>
+</ol></sc-if>
+<sc-if value="{{done}}" hint-placeholder-val="{{false}}"><div style="display: flex; flex-wrap: wrap; gap: 6px 16px; align-items: baseline; padding-bottom: 6px"><h2 style="margin: 0; font-size: 18px; font-weight: 500; flex: 1 1 200px">Pasos para integrarte</h2><span style="font-size: 13px; font-weight: 500; color: #4a5560">5 de 5 listos</span></div>
+<p style="margin: 0 0 14px; font-size: 14px; line-height: 1.5; color: #4a5560">Completaste todos. Podés volver a cualquiera para cambiarlo.</p>
+<ol style="list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column">
+<li style="display: flex; flex-wrap: wrap; gap: 10px 14px; align-items: center; padding: 16px 0; border-top: 1px solid #e3e7eb"><span aria-hidden="true" style="width: 28px; height: 28px; border-radius: 50%; display: flex; align-items: center; justify-content: center; flex: none; background: #2e7d32; color: #fff"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M2.5 7.5l3 3 6-6.5"></path></svg></span><div style="flex: 1 1 260px; min-width: 0; display: flex; flex-direction: column; gap: 2px"><strong style="font-weight: 500; font-size: 15px; color: #212529">Conectar tu cuenta de Moova</strong><span style="font-size: 13px; color: #4a5560; line-height: 1.45">Producción · conectada</span></div><a href="Main.dc.html" style="font-size: 14px; padding: 8px 4px">Editar</a></li>
+<li style="display: flex; flex-wrap: wrap; gap: 10px 14px; align-items: center; padding: 16px 0; border-top: 1px solid #e3e7eb"><span aria-hidden="true" style="width: 28px; height: 28px; border-radius: 50%; display: flex; align-items: center; justify-content: center; flex: none; background: #2e7d32; color: #fff"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M2.5 7.5l3 3 6-6.5"></path></svg></span><div style="flex: 1 1 260px; min-width: 0; display: flex; flex-direction: column; gap: 2px"><strong style="font-weight: 500; font-size: 15px; color: #212529">Cargar el origen de los envíos</strong><span style="font-size: 13px; color: #4a5560; line-height: 1.45">Lavalleja 297, piso 2 A, Villa Crespo</span></div><a href="Origen.dc.html" style="font-size: 14px; padding: 8px 4px">Editar</a></li>
+<li style="display: flex; flex-wrap: wrap; gap: 10px 14px; align-items: center; padding: 16px 0; border-top: 1px solid #e3e7eb"><span aria-hidden="true" style="width: 28px; height: 28px; border-radius: 50%; display: flex; align-items: center; justify-content: center; flex: none; background: #2e7d32; color: #fff"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M2.5 7.5l3 3 6-6.5"></path></svg></span><div style="flex: 1 1 260px; min-width: 0; display: flex; flex-direction: column; gap: 2px"><strong style="font-weight: 500; font-size: 15px; color: #212529">Elegir los envíos y sus precios</strong><span style="font-size: 13px; color: #4a5560; line-height: 1.45">Regular en CABA y Gran Buenos Aires · Día siguiente en CABA</span></div><a href="Checkout.dc.html" style="font-size: 14px; padding: 8px 4px">Editar</a></li>
+<li style="display: flex; flex-wrap: wrap; gap: 10px 14px; align-items: center; padding: 16px 0; border-top: 1px solid #e3e7eb"><span aria-hidden="true" style="width: 28px; height: 28px; border-radius: 50%; display: flex; align-items: center; justify-content: center; flex: none; background: #2e7d32; color: #fff"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M2.5 7.5l3 3 6-6.5"></path></svg></span><div style="flex: 1 1 260px; min-width: 0; display: flex; flex-direction: column; gap: 2px"><strong style="font-weight: 500; font-size: 15px; color: #212529">Sincronizar los estados</strong><span style="font-size: 13px; color: #4a5560; line-height: 1.45">2 estados de Moova actualizan el pedido · último aviso recibido hoy a las 10:42</span></div><a href="Estados.dc.html" style="font-size: 14px; padding: 8px 4px">Editar</a></li>
+<li style="display: flex; flex-wrap: wrap; gap: 10px 14px; align-items: center; padding: 16px 0; border-top: 1px solid #e3e7eb"><span aria-hidden="true" style="width: 28px; height: 28px; border-radius: 50%; display: flex; align-items: center; justify-content: center; flex: none; background: #2e7d32; color: #fff"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M2.5 7.5l3 3 6-6.5"></path></svg></span><div style="flex: 1 1 260px; min-width: 0; display: flex; flex-direction: column; gap: 2px"><strong style="font-weight: 500; font-size: 15px; color: #212529">Probar una cotización</strong><span style="font-size: 13px; color: #4a5560; line-height: 1.45">Última prueba hoy a las 11:20: cotizó bien</span></div><a href="Listo.dc.html" style="font-size: 14px; padding: 8px 4px">Probar de nuevo</a></li>
+</ol></sc-if>
+</section>
+<aside style="flex: 1 1 260px; min-width: 0; background: #fff; border: 1px solid #dfe3e7; border-radius: 6px; padding: 24px; display: flex; flex-direction: column; gap: 14px">
+<h2 style="margin: 0; font-size: 18px; font-weight: 500">¿Necesitás ayuda?</h2>
+<a href="#" style="font-size: 14px">Guía de la integración</a>
+<a href="#" style="font-size: 14px">Ver los registros del módulo</a>
+<a href="#" style="font-size: 14px">Escribirle a soporte de Moova</a>
+<span style="font-size: 13px; color: #55616d; line-height: 1.45; border-top: 1px solid #e3e7eb; padding-top: 14px">Si escribís a soporte, adjuntamos solos los registros del último día para que no tengas que copiarlos.</span>
+</aside>
+</div>
+<p style="margin: 0; font-size: 14px; color: #4a5560">Los envíos los seguís donde ya trabajás: en Pedidos, con una columna y una caja de Moova en cada pedido. <a href="Pedidos.dc.html">Ir a Pedidos</a></p>
+</div>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"estado":{"editor":"enum","options":["En curso","Completo"],"default":"En curso"},"$preview":{"width":1280,"height":660}}'>
+class Component extends DCLogic {
+renderVals() {
+const done = (this.props.estado ?? 'En curso') === 'Completo';
+return { done: done, wip: !done };
+}
+}
+</script>
+</body>
+</html>
