@@ -13,7 +13,10 @@ class MoovaSettings
     const PROD = 'prod';
     const TEST = 'test';
     const DOCS_URL = 'https://docs.moova.io/flow/integraciones/integracion-con-prestashop';
-    const DASHBOARD_URL = 'https://dashboard.moova.io/';
+    const DASHBOARD_URLS = [
+        self::PROD => 'https://dashboard.moova.io/',
+        self::TEST => 'https://dev.moova.io/',
+    ];
     const SUPPORT_URL = 'mailto:integrations@moova.io';
 
     const ADDRESS_MAP = [

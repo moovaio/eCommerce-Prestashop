@@ -216,7 +216,7 @@ class MoovaShipmentService
 
     public static function trackingUrl($shipmentId)
     {
-        return 'https://dashboard.moova.io/external?id=' . rawurlencode($shipmentId);
+        return MoovaSettings::DASHBOARD_URLS[MoovaSettings::environment()] . 'external?id=' . rawurlencode($shipmentId);
     }
 
     /**

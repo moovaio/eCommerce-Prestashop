@@ -66,7 +66,9 @@
       <div><span><small>App ID</small>3f9a1c7e-52b0…</span><b>{l s='Copiar' mod='moova'}</b></div>
       <div><span><small>Secret key</small>••••••••••••</span><b>{l s='Copiar' mod='moova'}</b></div>
     </div>
-    <a class="moova-strong" href="{$view.dashboard_url|escape:'html':'UTF-8'}" target="_blank" rel="noopener">{l s='Abrir Integraciones en Moova' mod='moova'}</a>
-    <span class="moova-help__foot">{l s='¿Todavía no tenés cuenta?' mod='moova'} <a href="{$view.dashboard_url|escape:'html':'UTF-8'}" target="_blank" rel="noopener">{l s='Crear una cuenta' mod='moova'}</a></span>
+    {foreach $view.environments as $env => $data}
+      <a class="moova-strong" data-env="{$env|escape:'html':'UTF-8'}" href="{$data.dashboard_url|escape:'html':'UTF-8'}" target="_blank" rel="noopener">{l s='Abrir Integraciones en Moova' mod='moova'}</a>
+      <span class="moova-help__foot" data-env="{$env|escape:'html':'UTF-8'}">{l s='¿Todavía no tenés cuenta?' mod='moova'} <a href="{$data.dashboard_url|escape:'html':'UTF-8'}" target="_blank" rel="noopener">{l s='Crear una cuenta' mod='moova'}</a></span>
+    {/foreach}
   </aside>
 </section>

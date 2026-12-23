@@ -103,11 +103,12 @@ class MoovaStepConnect
             $environments[$environment] = [
                 'label' => MoovaSettings::environmentLabel($environment),
                 'verified' => MoovaConnection::savedIsVerified($environment) && !MoovaConnection::isRejected($environment),
+                'dashboard_url' => MoovaSettings::DASHBOARD_URLS[$environment],
                 'app' => $values['app_' . $environment],
                 'secret' => $values['secret_' . $environment],
             ];
         }
 
-        return ['environments' => $environments, 'dashboard_url' => MoovaSettings::DASHBOARD_URL];
+        return ['environments' => $environments];
     }
 }
