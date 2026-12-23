@@ -1,63 +1,106 @@
 <?php
 /**
- * 2007-2021·PrestaShop Moova
- *
- * NOTICE OF LICENSE
- *
- * This source file is subject to the Academic Free License (AFL 3.0)
- * that is bundled with this package in the file LICENSE.txt.
- * It is also available through the world-wide-web at this URL:
- * http://opensource.org/licenses/afl-3.0.php
- * If you did not receive a copy of the license and are unable to
- * obtain it through the world-wide-web, please send an email
- * to license@prestashop.com so we can send you a copy immediately.
- *
- * DISCLAIMER
- *
- * Do not edit or add to this file if you wish to upgrade PrestaShop to newer
- * versions in the future. If you wish to customize PrestaShop for your
- * needs please refer to http://www.prestashop.com for more information.
- *
- *  @author    Moova SA <help@moova.io>
- *  @copyright 2007-2021 PrestaShop SA
- *  @license   http://opensource.org/licenses/afl-3.0.php  Academic Free License (AFL 3.0)
- *  International Registered Trademark & Property of PrestaShop SA
+ * @author    Moova.io <help@moova.io>
+ * @copyright 2021-2026 Moova
+ * @license   http://opensource.org/licenses/afl-3.0.php  Academic Free License (AFL 3.0)
  */
+if (!defined('_PS_VERSION_')) {
+    exit;
+}
 
-include_once(_PS_MODULE_DIR_ . '/moova/sdk/MoovaSdk.php');
-include_once(_PS_MODULE_DIR_ . '/moova/moova.php');
+require_once _PS_MODULE_DIR_ . 'moova/autoload.php';
 
-class AdminMoovaOrderController extends ModuleAdminController
+/**
+ * Actions on an order's shipment. Whoever can edit orders can use them, whatever they can see of the module.
+ */
+class AdminMoovaOrderController extends MoovaAdminController
 {
-    public function __construct()
+    public function getTabSlug()
     {
-        $this->MoovaSDK = new MoovaSdk();
-        $this->moova = new Moova();
-        parent::__construct();
+        return 'ROLE_MOD_TAB_ADMINORDERS_';
     }
 
-    public function ajaxProcessInformReady()
+    public function viewAccess($disable = false)
     {
-        $trackingNumber = Tools::getValue('trackingNumber');
-        echo json_encode($this->MoovaSDK->updateOrderStatus($trackingNumber, 'READY', null));
+        return $this->access('view', $disable);
     }
 
-    public function ajaxProcessAutocomplete()
+    public function postProcess()
     {
-        echo json_encode($this->MoovaSDK->getAutocomplete(Tools::getValue('query')));
+        if ($this->ajax) {
+            return parent::postProcess();
+        }
+        // The only GET action: it reads the label, and a link does not trip pop-up blockers.
+        if (Tools::getValue('label') && $this->checkToken() && $this->access('view')) {
+            $order = $this->order();
+            $url = $order ? MoovaShipmentService::labelUrl($order) : '';
+            if ($url !== '') {
+                Tools::redirect($url);
+            }
+            $this->errors[] = $this->module->l('Moova todavía no tiene la etiqueta de este envío. Probá de nuevo en unos minutos.', 'adminmoovaordercontroller');
+        }
+
+        return false;
     }
 
-    public function ajaxProcessLabel()
+    public function initContent()
     {
-        $trackingNumber = Tools::getValue('trackingNumber');
-        echo json_encode($this->MoovaSDK->getShippingLabel($trackingNumber));
+        if ($this->ajax) {
+            return;
+        }
+        $this->page('order_message.tpl', [
+            'message' => $this->errors ? reset($this->errors) : '',
+            'orders_url' => $this->context->link->getAdminLink('AdminOrders'),
+        ]);
+        $this->errors = [];
     }
 
-    public function ajaxProcessOrder()
+    private function order()
     {
-        $order = new Order(Tools::getValue('externalId'));
-        $moovaOrder = $this->MoovaSDK->processOrder($order);
-        echo json_encode($moovaOrder);
-        die();
+        $order = new Order((int) Tools::getValue('id_order'));
+
+        return Validate::isLoadedObject($order) ? $order : null;
+    }
+
+    private function perform(callable $action)
+    {
+        $order = $this->isAllowedPost() ? $this->order() : null;
+        if (!$order) {
+            return $this->deny();
+        }
+        $error = $action($order);
+        $this->answer([
+            'ok' => $error === '',
+            'message' => $error,
+            'reference' => '#' . (int) $order->id,
+            'order_url' => $this->context->link->getAdminLink('AdminOrders', true, [], ['id_order' => (int) $order->id, 'vieworder' => 1]),
+            'box' => MoovaShipmentView::boxContent($order),
+            'cell' => MoovaOrdersGrid::cellFor($order),
+        ]);
+    }
+
+    public function ajaxProcessCreate()
+    {
+        $this->perform(function (Order $order) {
+            $type = Tools::getValue('type') ?: MoovaShippingTypes::fromCarrier($order->id_carrier);
+            if (!$type) {
+                return $this->module->l('El comprador no eligió Moova. Si querés mandarlo igual, elegí el servicio dentro del pedido.', 'adminmoovaordercontroller');
+            }
+            if (Tools::getValue('bulk') && MoovaShipmentView::hasLiveShipment(MoovaShipment::find($order->id))) {
+                return $this->module->l('Ya tenía un envío creado.', 'adminmoovaordercontroller');
+            }
+
+            return MoovaShipmentService::create($order, $type);
+        });
+    }
+
+    public function ajaxProcessReady()
+    {
+        $this->perform(['MoovaShipmentService', 'ready']);
+    }
+
+    public function ajaxProcessRefresh()
+    {
+        $this->perform(['MoovaShipmentService', 'refresh']);
     }
 }
